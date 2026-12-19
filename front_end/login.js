@@ -1,6 +1,5 @@
 const $=s=>document.querySelector(s);
-// DEMO ONLY: real sign-in, sign-up, license checks and Google login must run on your server (e.g. POST /api/auth/login, /api/auth/register, Google ID-token verification).
-const GOOGLE_CLIENT_ID="";
+// DEMO ONLY: real sign-in, sign-up and license checks must run on your server (e.g. POST /api/auth/login, /api/auth/register).
 const DEMO_DOCTOR={name:"Dr. M.Ali",id:"DR-NP-10482",hospital:"City General Hospital"};
 function tab(t){document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
  $("#inForm").hidden=t!=="in";$("#upForm").hidden=t!=="up";$("#done").hidden=true;document.querySelector(".tabs").hidden=false}
@@ -31,6 +30,4 @@ $("#upForm").onsubmit=e=>{e.preventDefault();const m=$("#s2Msg");
  $("#newId").textContent="DR-NP-"+Math.floor(10000+Math.random()*89999);
  $("#upForm").hidden=true;document.querySelector(".tabs").hidden=true;$("#done").hidden=false};
 $("#toIn").onclick=()=>tab("in");
-const google=()=>alert("Google sign-in needs your Google client ID. Set GOOGLE_CLIENT_ID in login.js, then add Google Identity Services and send the returned token to your server.");
-$("#gIn").onclick=google;
 if(location.hash==="#up")tab("up");
