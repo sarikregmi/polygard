@@ -1,0 +1,26 @@
+body.auth{display:grid;grid-template-columns:minmax(280px,5fr) 6fr;min-height:100vh}
+.side{background:var(--ink);color:#fff;padding:clamp(1.5rem,4vw,3rem);display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.side h1{font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.15;max-width:16ch;margin-bottom:1rem}
+.side p{color:#c9d6db;max-width:42ch}
+.panel-wrap{display:flex;align-items:center;justify-content:center;padding:clamp(1rem,4vw,2.5rem)}
+.box{width:100%;max-width:440px}
+.box .tabs{margin-bottom:1.2rem}.box .tabs button{flex:1}
+.wide{width:100%;margin-top:.8rem}
+.google{width:100%;display:flex;gap:.6rem;justify-content:center;align-items:center;background:#fff;color:var(--ink);border:1px solid #9fb0b6}
+.google:hover{background:#eef3f4}
+.or{display:flex;align-items:center;gap:.7rem;color:var(--mute);font-size:.85rem;margin:1rem 0 .2rem}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.pw{position:relative}.pw input{padding-right:4.5rem}
+.show{position:absolute;right:.3rem;top:50%;transform:translateY(-50%);background:none;color:var(--teal);padding:.3rem .6rem;font-weight:500}
+.show:hover{background:#e6edef}
+.meter{height:4px;background:var(--line);border-radius:2px;margin-top:.5rem}.meter i{display:block;height:100%;width:0;border-radius:2px;background:var(--major);transition:width .2s}
+.step{margin:0 0 .4rem}.fine{margin:.3rem 0 0}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;text-align:center;border:2px dashed #9fb0b6;border-radius:var(--r);padding:1.5rem;cursor:pointer;color:var(--mute);background:#fbfcfc;font-weight:400}
+.drop:hover,.drop:focus-within{border-color:var(--teal);background:#f0f7f7}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop img{max-width:100%;max-height:200px;border-radius:4px;border:1px solid var(--line)}
+.chk{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;font-size:.9rem}.chk input{width:auto;margin-top:.3rem}
+.two{display:flex;gap:.6rem;margin-top:1rem}.two button{flex:1}
+.ghost{background:none;color:var(--ink);border:1px solid #9fb0b6}.ghost:hover{background:#e6edef}
+.did.big{font-size:1.2rem}
+@media(max-width:760px){body.auth{grid-template-columns:1fr}.side{gap:1rem}.side h1{font-size:1.6rem}}

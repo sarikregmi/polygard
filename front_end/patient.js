@@ -11,6 +11,12 @@ const RULES=[["warfarin","aspirin","major","Higher bleeding risk","Both thin the
 ["simvastatin","amlodipine","moderate","Statin levels rise","Simvastatin dose is usually capped at 20 mg with amlodipine."]];
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const signedInDoctor=JSON.parse(sessionStorage.getItem("polygardDoctor")||"null");
+if(signedInDoctor){
+ $("#doctor").textContent=signedInDoctor.name;
+ $("#docId").textContent=signedInDoctor.id;
+ $("#hospital").textContent=signedInDoctor.hospital;
+}
 let cur=null;
 const by=id=>{const d=DOCS[id]||["Unknown doctor",""];return `${esc(d[0])}<span class="sub"><span class="did">${esc(id)}</span> \u00b7 ${esc(d[1])}</span>`};
 function meds(){const f=$("#docFilter").value,rows=cur.meds.filter(m=>!f||m[3]===f);
