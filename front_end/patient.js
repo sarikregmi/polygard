@@ -1,3 +1,8 @@
+// Demo session lives in sessionStorage. Real app: the server checks the login session and returns the doctor's details.
+const ME=JSON.parse(sessionStorage.getItem("pg_doctor")||"null");
+if(!ME)location.replace("login.html");
+else{document.getElementById("doctor").textContent=ME.name;document.getElementById("docId").textContent=ME.id;document.getElementById("hospital").textContent=ME.hospital;
+ document.getElementById("logout").onclick=()=>{sessionStorage.removeItem("pg_doctor");location.href="index.html"}}
 // DEMO DATA ONLY. Replace DEMO lookup with: fetch(`/api/patients/${id}`) from your backend.
 const DOCS={"DR-NP-10482":["Dr. A. Sharma","City General Hospital"],"DR-NP-20817":["Dr. S. Thapa","Metro Heart Centre"],"DR-NP-31550":["Dr. M. Rai","Koshi Hospital"],"DR-NP-44093":["Dr. P. Karki","City General Hospital"]};
 const T="DR-NP-20817",R="DR-NP-31550",K="DR-NP-44093";
@@ -11,12 +16,6 @@ const RULES=[["warfarin","aspirin","major","Higher bleeding risk","Both thin the
 ["simvastatin","amlodipine","moderate","Statin levels rise","Simvastatin dose is usually capped at 20 mg with amlodipine."]];
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const signedInDoctor=JSON.parse(sessionStorage.getItem("polygardDoctor")||"null");
-if(signedInDoctor){
- $("#doctor").textContent=signedInDoctor.name;
- $("#docId").textContent=signedInDoctor.id;
- $("#hospital").textContent=signedInDoctor.hospital;
-}
 let cur=null;
 const by=id=>{const d=DOCS[id]||["Unknown doctor",""];return `${esc(d[0])}<span class="sub"><span class="did">${esc(id)}</span> \u00b7 ${esc(d[1])}</span>`};
 function meds(){const f=$("#docFilter").value,rows=cur.meds.filter(m=>!f||m[3]===f);

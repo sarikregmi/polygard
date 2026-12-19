@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polygard – One medication history across every hospital</title>
+<meta name="description" content="Polygard connects hospitals so doctors can see a patient's full medicines, conditions and reports, and spot risky drug combinations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span>Polygard</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" class="menu" aria-label="Main">
+    <a href="#problem">The problem</a>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#trust">Security</a>
+    <a class="btn-nav" href="patient.html">Patient details</a>
+    <a href="login.html" id="lnLogin">Doctor login</a>
+    <a class="btn-fill" href="login.html#up" id="lnReg">Register</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-text">
+    <h1>Every medicine a patient takes, in one place, across every hospital.</h1>
+    <p>When a patient sees several doctors, no one sees the full picture. Polygard links hospitals through the national medical ID, so the doctor in front of the patient can see what others prescribed, and catch risky combinations early.</p>
+    <div class="cta">
+      <a class="btn-fill big" href="login.html">Doctor login</a>
+      <a class="btn-line big" href="patient.html">Open patient details</a>
+    </div>
+  </div>
+  <figure class="sample" aria-label="Sample patient record">
+    <div class="s-head"><b>Ramesh Adhikari</b><span class="flag">7 active medicines</span></div>
+    <div class="s-alert major"><b>Warfarin + Aspirin</b>Higher bleeding risk. Review need for both.</div>
+    <div class="s-alert"><b>Simvastatin + Amlodipine</b>Statin dose is usually capped at 20 mg.</div>
+    <ul class="s-meds">
+      <li><span>Warfarin 5 mg</span><em>Dr. S. Thapa<br>Metro Heart Centre</em></li>
+      <li><span>Aspirin 75 mg</span><em>Dr. M. Rai<br>Koshi Hospital</em></li>
+      <li><span>Metformin 500 mg</span><em>Dr. P. Karki<br>City General Hospital</em></li>
+    </ul>
+    <figcaption>Sample screen with fictional data</figcaption>
+  </figure>
+</section>
+
+<section id="problem" class="band">
+  <div class="wrap narrow">
+    <h2>Polypharmacy is easy to miss when records are scattered</h2>
+    <p>Taking five or more medicines is common in older patients and people with long-term conditions. Each prescriber sees only their own part. Interactions, duplicates and old prescriptions stay hidden until something goes wrong.</p>
+  </div>
+</section>
+
+<section id="features" class="wrap">
+  <h2 class="sec">What doctors get</h2>
+  <div class="feat">
+    <div><h3>One record by medical ID</h3><p>Enter the patient's national medical ID to see their medicines, conditions and reports from every connected hospital.</p></div>
+    <div><h3>Interaction alerts</h3><p>Risky combinations are flagged next to the medicine list, with a plain explanation of why.</p></div>
+    <div><h3>Every entry has a name on it</h3><p>Each medicine, diagnosis and report shows the doctor's ID and hospital, so colleagues know who to call.</p></div>
+    <div><h3>Add to the shared record</h3><p>Doctors add medicines, conditions and notes, and the next doctor sees them straight away.</p></div>
+  </div>
+</section>
+
+<section id="how" class="band">
+  <div class="wrap">
+    <h2 class="sec">How it works</h2>
+    <ol class="steps">
+      <li><b>Register with your license</b>Create a doctor account with your email and medical council license number.</li>
+      <li><b>Get verified</b>Your license is checked before you can open any patient record.</li>
+      <li><b>Open a record</b>Enter the patient's medical ID and review the full history and alerts.</li>
+      <li><b>Add what you prescribe</b>Your entry is saved under your doctor ID for every other doctor to see.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="trust" class="dark">
+  <div class="wrap two">
+    <div><h2>Built for patient privacy</h2><p>Medical records are among the most sensitive data there is. Access has to be earned and traceable.</p></div>
+    <ul>
+      <li>Only license-verified doctors can sign in</li>
+      <li>Every view and edit is logged with the doctor's ID</li>
+      <li>Records open only with the patient's medical ID</li>
+      <li>Passwords are stored hashed, never in plain text</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap final">
+  <h2>Ready to see the full picture?</h2>
+  <div class="cta c"><a class="btn-fill big" href="login.html#up">Register as a doctor</a><a class="btn-line big" href="login.html">Doctor login</a></div>
+</section>
+</main>
+
+<footer class="foot">
+  <span class="logo"><span class="mark" aria-hidden="true"></span>Polygard</span>
+  <span>Shared medication records for hospitals</span>
+  <span>&copy; <span id="yr">2026</span> Polygard</span>
+</footer>
+<script src="index.js"></script>
+</body>
+</html>
