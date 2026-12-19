@@ -18,7 +18,7 @@ if(me){const l=$("#lnLogin"),r=$("#lnReg");
  r.textContent="Log out";r.href="index.html";r.onclick=()=>sessionStorage.removeItem("pg_doctor")}
 
 /* nav: solid after hero start, slides away on scroll down, back on scroll up, progress bar */
-const bar=$("#progress"),sample=$("#sample");let last=scrollY,tick=false;
+const bar=$("#progress");let last=scrollY,tick=false;
 function onScroll(){
  const y=scrollY,max=root.scrollHeight-innerHeight;
  nav.classList.toggle("solid",y>20);
@@ -28,7 +28,6 @@ function onScroll(){
  }
  last=y;
  bar.style.transform="scaleX("+(max>0?y/max:0)+")";
- if(!reduce&&sample&&y<innerHeight&&innerWidth>900)sample.style.transform="translateY("+(y*-0.08)+"px)";
  tick=false;
 }
 addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
