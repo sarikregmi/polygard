@@ -125,6 +125,74 @@ def test_missing_dataset_is_reported_as_unavailable(monkeypatch):
     )
 
 
+def test_app_handles_unavailable_label_apis_and_unmatched_current_medicine(
+    monkeypatch,
+    tmp_path,
+):
+    create_database(tmp_path)
+    monkeypatch.setattr(
+        "app.normalize_medications",
+        lambda _medications: [
+            NormalizedMedication(
+                original_name="Brand A",
+                active_ingredient="Ingredient A",
+                status="current",
+                normalization_status="exact",
+            ),
+            NormalizedMedication(
+                original_name="Brand B",
+                active_ingredient="Ingredient B",
+                status="current",
+                normalization_status="exact",
+            ),
+            NormalizedMedication(
+                original_name="Unidentified local medicine",
+                status="current",
+                normalization_status="unmatched",
+            ),
+        ],
+    )
+    monkeypatch.setattr(
+        "app.retrieve_evidence",
+        lambda _medications: {
+            "evidence": [],
+            "sources_used": [],
+            "source_status": {
+                "DailyMed": "unavailable",
+                "openFDA": "unavailable",
+                "DrugCentral": "not_integrated",
+            },
+            "status": "unavailable",
+            "interaction_check_status": "unavailable",
+            "errors": ["Label APIs are unavailable."],
+        },
+    )
+    monkeypatch.setattr(
+        "app.check_interactions",
+        lambda medications: check_interactions(
+            medications,
+            load_ddinter_database(tmp_path),
+        ),
+    )
+
+    result = analyze_patient(
+        {
+            "medications": [
+                {"name": "Brand A", "active_ingredient": "Ingredient A"},
+                {"name": "Brand B", "active_ingredient": "Ingredient B"},
+                {"name": "Unidentified local medicine"},
+            ]
+        }
+    )
+
+    assert result["evidence_retrieval_status"] == "unavailable"
+    assert result["interaction_check_status"] == "incomplete"
+    assert result["interaction_findings_count"] == 1
+    assert result["evidence_sources_used"] == []
+    assert result["ddinter_medication_mappings"][-1]["status"] == "unmatched"
+    assert any("Label APIs are unavailable" in warning for warning in result["processing_warnings"])
+
+
 def test_app_reports_duplicate_ingredients_found_by_curated_alias(
     monkeypatch,
     tmp_path,

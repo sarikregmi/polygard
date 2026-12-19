@@ -16,6 +16,7 @@ from ai.medication_normalizer import normalize_medications
 from ai.patient_context import assess_patient_context
 from ai.report_generator import generate_report
 from ai.retrieval import retrieve_evidence
+from schemas.evidence import EvidenceItem
 from schemas.interaction import DDInterMedicationMapping
 from schemas.patient import PatientInput
 from schemas.report import PotentialRisk
@@ -169,6 +170,11 @@ def analyze_patient(patient_data: dict[str, Any]) -> dict[str, Any]:
             )
 
     missing_information = collect_missing_information(patient, normalized)
+    dosage_reference_evidence = [
+        EvidenceItem.model_validate(item)
+        for item in evidence["evidence"]
+        if item.get("evidence_type") == "drug_label_dosage"
+    ]
     patient_context_assessments = assess_patient_context(patient, normalized)
     missing_information.extend(
         item
@@ -199,6 +205,7 @@ def analyze_patient(patient_data: dict[str, Any]) -> dict[str, Any]:
         interaction_findings_count=interaction_findings_count,
         ddinter_medication_mappings=ddinter_medication_mappings,
         patient_context_assessments=patient_context_assessments,
+        dosage_reference_evidence=dosage_reference_evidence,
     )
 
 

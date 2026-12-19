@@ -34,6 +34,11 @@ def test_daily_med_and_openfda_retrieve_sections_not_titles(monkeypatch):
     label_xml = f"""<?xml version="1.0"?>
     <document xmlns="urn:hl7-org:v3">
       <section>
+        <code code="34068-4" />
+        <title>Dosage and Administration</title>
+        <text><paragraph>Use the exact product label as a reference.</paragraph></text>
+      </section>
+      <section>
         <code code="34073-7" />
         <title>Drug Interactions</title>
         <text><paragraph>Discuss concomitant medicines with a clinician.</paragraph></text>
@@ -56,6 +61,7 @@ def test_daily_med_and_openfda_retrieve_sections_not_titles(monkeypatch):
                     "results": [
                         {
                             "set_id": "fda-set",
+                            "dosage_and_administration": ["FDA dosage reference section."],
                             "drug_interactions": ["Label interaction section."],
                             "warnings": ["Label warning section."],
                         }
@@ -74,6 +80,13 @@ def test_daily_med_and_openfda_retrieve_sections_not_titles(monkeypatch):
     assert result["source_status"]["openFDA"] == "success"
     assert any("concomitant medicines" in item["description"] for item in result["evidence"])
     assert any(item["source"] == "openFDA" for item in result["evidence"])
+    dosage_references = [
+        item
+        for item in result["evidence"]
+        if item["evidence_type"] == "drug_label_dosage"
+    ]
+    assert len(dosage_references) == 2
+    assert {item["source"] for item in dosage_references} == {"DailyMed", "openFDA"}
     assert all(item["subject_medication"] == "medicine a" for item in result["evidence"])
     assert "RxNav drug interaction API" not in result["sources_used"]
 

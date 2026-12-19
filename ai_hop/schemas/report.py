@@ -113,6 +113,7 @@ class RiskReport(BaseModel):
     ddinter_medication_mappings: list[DDInterMedicationMapping] = Field(
         default_factory=list
     )
+    dosage_reference_evidence: list[EvidenceItem] = Field(default_factory=list)
     risk_assessment_status: Literal[
         "potential_risks_identified", "insufficient_evidence", "not_assessed"
     ] = "insufficient_evidence"

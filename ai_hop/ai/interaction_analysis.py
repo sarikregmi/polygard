@@ -141,6 +141,8 @@ def analyze_risks(
     }
     for raw_item in evidence_items:
         evidence = EvidenceItem.model_validate(raw_item)
+        if evidence.evidence_type == "drug_label_dosage":
+            continue
         subject_name = normalize_term(evidence.subject_medication)
         original_name = current_name_aliases.get(subject_name)
         if original_name is None:

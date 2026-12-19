@@ -1,11 +1,12 @@
+from schemas.evidence import EvidenceItem
+from schemas.interaction import DDInterMedicationMapping
+from schemas.patient_context import PatientContextAssessment
 from schemas.report import (
     ExtractionFinding,
     MedicationSummary,
     PotentialRisk,
     RiskReport,
 )
-from schemas.interaction import DDInterMedicationMapping
-from schemas.patient_context import PatientContextAssessment
 
 
 def generate_report(
@@ -27,6 +28,7 @@ def generate_report(
     interaction_findings_count: int = 0,
     ddinter_medication_mappings: list[DDInterMedicationMapping] | None = None,
     patient_context_assessments: list[PatientContextAssessment] | None = None,
+    dosage_reference_evidence: list[EvidenceItem] | None = None,
 ) -> dict:
     medication_summary = [
         MedicationSummary(
@@ -57,6 +59,7 @@ def generate_report(
         interaction_pair_count=interaction_pair_count,
         interaction_findings_count=interaction_findings_count,
         ddinter_medication_mappings=ddinter_medication_mappings or [],
+        dosage_reference_evidence=dosage_reference_evidence or [],
         patient_context_assessments=patient_context_assessments or [],
         risk_assessment_status=(
             "potential_risks_identified"

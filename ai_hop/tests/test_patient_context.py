@@ -148,4 +148,5 @@ def test_current_dose_context_does_not_claim_to_validate_dose_ranges():
     )
 
     assert result.status == "provided_not_interpreted"
-    assert "not validated" in result.message
+    assert "does not compare" in result.message
+    assert "validate prescribing appropriateness" in result.message

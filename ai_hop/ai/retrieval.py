@@ -11,12 +11,17 @@ from ai.evidence_validation import validate_evidence
 DAILYMED_BASE_URL = "https://dailymed.nlm.nih.gov/dailymed/services/v2"
 OPENFDA_LABEL_URL = "https://api.fda.gov/drug/label.json"
 DAILYMED_SECTIONS = {
+    "34068-4": ("drug_label_dosage", "Dosage and Administration"),
     "34073-7": ("drug_label_interaction_text", "Drug Interactions"),
     "34071-1": ("drug_label_warning", "Warnings"),
     "34070-3": ("drug_label_contraindication", "Contraindications"),
     "34066-1": ("drug_label_boxed_warning", "Boxed Warning"),
 }
 OPENFDA_SECTIONS = {
+    "dosage_and_administration": (
+        "drug_label_dosage",
+        "Dosage and Administration",
+    ),
     "drug_interactions": ("drug_label_interaction_text", "Drug Interactions"),
     "warnings": ("drug_label_warning", "Warnings"),
     "contraindications": ("drug_label_contraindication", "Contraindications"),

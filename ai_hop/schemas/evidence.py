@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 EvidenceType = Literal[
+    "drug_label_dosage",
     "drug_label_interaction_text",
     "drug_label_warning",
     "drug_label_contraindication",

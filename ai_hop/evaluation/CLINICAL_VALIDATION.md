@@ -31,9 +31,20 @@ outputs.
 - Age, weight, kidney/liver values, conditions, pregnancy, and breastfeeding
   are surfaced as context only; the prototype has no validated rules for
   interpreting them or adjusting treatment.
-- Dose and frequency details are checked for presence only. There are no
-  medication-specific dose-range, maximum-dose, or frequency checks.
+- Dose and frequency details are checked for presence only. FDA label dosage
+  sections are surfaced separately as reference material when retrieved, but
+  are not compared with patient regimens. There are no medication-specific
+  dose-range, maximum-dose, or frequency checks.
 - Missing laboratory information does not mean a test is clinically required;
   relevance must be decided by a qualified professional.
 - DDInter pair listings are dataset findings, not patient-specific diagnoses.
   An unlisted pair does not establish that no interaction exists.
+
+## Demonstration integration status
+
+The current `front_end/patient.js` uses fictional in-page demo records. It is
+not wired to `back_end/app.py` or `ai_hop/app.py`; the clinical-analysis
+workflow is exercised through Python application tests and the offline review
+packet generator only. Do not enter real patient information in the static
+demo. Connecting the UI requires an authenticated, privacy-reviewed API
+integration; the existing demonstration page is not that integration.

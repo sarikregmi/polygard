@@ -1,0 +1,2703 @@
+{
+  "packet_version": "0.1.0",
+  "generated_at_utc": "2026-12-19T16:02:59.321261+00:00",
+  "clinical_validation_status": "incomplete",
+  "warning": "Fictional scenarios only. System output is not expert assessment or a clinical recommendation.",
+  "analysis_mode": {
+    "normalization": "Offline test harness uses each case's explicit active_ingredient as supplied; it does not call RxNorm or verify ingredient identity.",
+    "drug_labels": "DailyMed and openFDA were not queried. Label findings are absent, not negative.",
+    "interactions": "Local DDInter data only. Unlisted pairs do not indicate absence of an interaction."
+  },
+  "sources": {
+    "interaction_dataset": {
+      "name": "DDInter 2.0",
+      "snapshot_date": "2026-12-19",
+      "download_base_url": "https://ddinter2.scbdd.com/static/media/download/",
+      "files": [
+        "ddinter_downloads_code_A.csv",
+        "ddinter_downloads_code_B.csv",
+        "ddinter_downloads_code_D.csv",
+        "ddinter_downloads_code_H.csv",
+        "ddinter_downloads_code_L.csv",
+        "ddinter_downloads_code_P.csv",
+        "ddinter_downloads_code_R.csv",
+        "ddinter_downloads_code_V.csv"
+      ],
+      "sha256": {
+        "ddinter_downloads_code_A.csv": "a22ca451d2b755ca2331886f7e00540c86f555f9f55704a59a19c691251f52e0",
+        "ddinter_downloads_code_B.csv": "76de5115a55587f0e822e1096b684fd3ddde058fbefcbb19896df58820ace130",
+        "ddinter_downloads_code_D.csv": "c0627ec39965dbe27829e4934cd20d71eb079f4e373287678737bba9423a306a",
+        "ddinter_downloads_code_H.csv": "f0f925f0ba1ee68c4668d3e7a6732719b34623b22a0f5d017f9090e59f63c88e",
+        "ddinter_downloads_code_L.csv": "f54f4486cc00344f8c86508c31c2ca3fad6d1d37ec3af5bcf609b4bbda5507ef",
+        "ddinter_downloads_code_P.csv": "83f8c0edb20d09ef29b8500b48f9623e208379525688ade9e70a7df2d8749d55",
+        "ddinter_downloads_code_R.csv": "1c39c3d4a6e41659b7a988538d7f363867592abc6f41a815de8746f6e2150574",
+        "ddinter_downloads_code_V.csv": "353973fb300453946aea95733e8fb52338e4b59426d2ce6ca318363d4f84f10a"
+      },
+      "license": "CC BY-NC-SA 4.0; source files are separately ignored and not redistributed"
+    },
+    "drug_label_evidence": {
+      "sources": [
+        "DailyMed",
+        "openFDA"
+      ],
+      "capture_version": null,
+      "capture_date": null,
+      "note": "Record exact source identifiers and retrieval dates for every reviewed run."
+    },
+    "application_revision": null,
+    "review_standard": "Each case requires independent pharmacist or physician review before labels may be scored"
+  },
+  "dataset_version": "0.1.0",
+  "cases": [
+    {
+      "case_id": "fictional-warfarin-aspirin",
+      "description": "Older adult with atrial fibrillation; current warfarin and aspirin.",
+      "patient_data": {
+        "age": 72,
+        "conditions": [
+          "atrial fibrillation"
+        ],
+        "medications": [
+          {
+            "name": "warfarin",
+            "active_ingredient": "warfarin",
+            "status": "current"
+          },
+          {
+            "name": "aspirin",
+            "active_ingredient": "aspirin",
+            "status": "current"
+          }
+        ]
+      },
+      "current_ingredients": [
+        "warfarin",
+        "aspirin"
+      ],
+      "review_status": "pending",
+      "expert_review": {
+        "role": null,
+        "reviewer_code": null,
+        "reviewed_at": null,
+        "overall_assessment": null,
+        "disagreement_notes": [],
+        "correction_notes": []
+      },
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": [
+        [
+          "aspirin",
+          "warfarin"
+        ]
+      ],
+      "polyGard_report": {
+        "status": "completed_with_limitations",
+        "extraction_status": "not_requested",
+        "normalization_status": "completed_with_unmatched",
+        "evidence_retrieval_status": "not_requested",
+        "interaction_check_status": "completed",
+        "interaction_pair_count": 1,
+        "interaction_findings_count": 1,
+        "ddinter_medication_mappings": [
+          {
+            "original_name": "warfarin",
+            "active_ingredient": "warfarin",
+            "status": "matched",
+            "ddinter_id": "DDInter1951",
+            "ddinter_name": "Warfarin",
+            "candidate_ids": [
+              "DDInter1951"
+            ],
+            "match_method": "exact_name",
+            "reason": null
+          },
+          {
+            "original_name": "aspirin",
+            "active_ingredient": "aspirin",
+            "status": "matched",
+            "ddinter_id": "DDInter20",
+            "ddinter_name": "Acetylsalicylic acid",
+            "candidate_ids": [
+              "DDInter20"
+            ],
+            "match_method": "curated_alias",
+            "reason": null
+          }
+        ],
+        "dosage_reference_evidence": [],
+        "risk_assessment_status": "potential_risks_identified",
+        "patient_context_assessments": [
+          {
+            "domain": "allergy",
+            "status": "information_missing",
+            "message": "Allergy history is unknown. The prototype only compares exact normalized names and does not assess cross-reactivity.",
+            "missing_information": [
+              "Confirmed allergy history and reactions"
+            ]
+          },
+          {
+            "domain": "age_weight",
+            "status": "information_missing",
+            "message": "Age- and weight-dependent medication rules are not implemented; missing context cannot be assessed.",
+            "missing_information": [
+              "Patient weight (kg), if relevant"
+            ]
+          },
+          {
+            "domain": "kidney",
+            "status": "information_missing",
+            "message": "No kidney-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant kidney history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "liver",
+            "status": "information_missing",
+            "message": "No liver-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant liver history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "conditions",
+            "status": "provided_not_interpreted",
+            "message": "Medical conditions were supplied but are not evaluated against validated medication-specific rules.",
+            "missing_information": []
+          },
+          {
+            "domain": "pregnancy_lactation",
+            "status": "information_missing",
+            "message": "Pregnancy and breastfeeding information is unknown and no medication-specific checks are implemented.",
+            "missing_information": [
+              "Pregnancy status, if relevant",
+              "Breastfeeding status, if relevant"
+            ]
+          },
+          {
+            "domain": "dosage",
+            "status": "information_missing",
+            "message": "Dose or frequency details are missing for current medicines. The prototype does not compare reported doses with medication-specific references; any retrieved label sections are provided for professional review only.",
+            "missing_information": [
+              "Dose for warfarin",
+              "Frequency for warfarin",
+              "Dose for aspirin",
+              "Frequency for aspirin"
+            ]
+          }
+        ],
+        "clinical_validation_status": "incomplete",
+        "clinical_validation_note": "No independent pharmacist or physician validation has been completed.",
+        "medication_summary": [
+          {
+            "original_name": "warfarin",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "warfarin",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          },
+          {
+            "original_name": "aspirin",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "aspirin",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          }
+        ],
+        "potential_risks": [
+          {
+            "risk_type": "ddinter_listed_pair",
+            "medications": [
+              "warfarin",
+              "aspirin"
+            ],
+            "possible_effect": "DDInter 2.0 lists this medication pair at level(s): Major. The downloaded table does not provide a clinical mechanism or management recommendation, and this listing does not confirm applicability to the patient.",
+            "severity": "unknown",
+            "evidence": [],
+            "ddinter_records": [
+              {
+                "source": "DDInter 2.0",
+                "source_url": "https://ddinter2.scbdd.com/static/media/download/ddinter_downloads_code_A.csv",
+                "source_file": "ddinter_downloads_code_A.csv",
+                "source_row": 8467,
+                "ddinter_id_a": "DDInter1951",
+                "drug_a": "Warfarin",
+                "ddinter_id_b": "DDInter20",
+                "drug_b": "Acetylsalicylic acid",
+                "level": "Major"
+              },
+              {
+                "source": "DDInter 2.0",
+                "source_url": "https://ddinter2.scbdd.com/static/media/download/ddinter_downloads_code_B.csv",
+                "source_file": "ddinter_downloads_code_B.csv",
+                "source_row": 2309,
+                "ddinter_id_a": "DDInter1951",
+                "drug_a": "Warfarin",
+                "ddinter_id_b": "DDInter20",
+                "drug_b": "Acetylsalicylic acid",
+                "level": "Major"
+              }
+            ],
+            "ddinter_levels": [
+              "Major"
+            ],
+            "ddinter_level_conflict": false,
+            "ddinter_ingredient_id": null,
+            "patient_specific_factors": [],
+            "confidence": "limited",
+            "recommended_review": "Review the cited DDInter source records and assess the specific products, doses, and patient context with a qualified healthcare professional.",
+            "missing_information": [
+              "Clinical context and exact product details",
+              "Interaction mechanism and management information"
+            ]
+          }
+        ],
+        "extraction_findings": [],
+        "transcription_uncertainties": [],
+        "missing_information": [
+          "Allergy history is unknown",
+          "Breastfeeding status, if relevant",
+          "Confirmed allergy history and reactions",
+          "Dosage for aspirin",
+          "Dosage for warfarin",
+          "Dose for aspirin",
+          "Dose for warfarin",
+          "Frequency for aspirin",
+          "Frequency for warfarin",
+          "Patient weight (kg), if relevant",
+          "Pregnancy status, if relevant",
+          "Relevant kidney history and laboratory results, if applicable",
+          "Relevant laboratory results",
+          "Relevant liver history and laboratory results, if applicable",
+          "Reliable medication identifier for aspirin",
+          "Reliable medication identifier for warfarin",
+          "Route for aspirin",
+          "Route for warfarin"
+        ],
+        "evidence_sources_used": [],
+        "evidence_source_status": {
+          "DailyMed": "not_requested",
+          "openFDA": "not_requested",
+          "DrugCentral": "not_integrated"
+        },
+        "processing_warnings": [
+          "Offline clinician-review packet generation did not query drug-label APIs.",
+          "DDInter 2.0 is incomplete; an unlisted pair must not be interpreted as evidence that no interaction exists."
+        ],
+        "allergy_history_status": "unknown",
+        "requires_doctor_review": true,
+        "disclaimer": "Clinical decision-support prototype. Results require review by a qualified healthcare professional. This system does not diagnose or prescribe."
+      }
+    },
+    {
+      "case_id": "fictional-ibuprofen-naproxen",
+      "description": "Adult with hypertension; current ibuprofen and naproxen.",
+      "patient_data": {
+        "age": 55,
+        "conditions": [
+          "hypertension"
+        ],
+        "medications": [
+          {
+            "name": "ibuprofen",
+            "active_ingredient": "ibuprofen",
+            "status": "current"
+          },
+          {
+            "name": "naproxen",
+            "active_ingredient": "naproxen",
+            "status": "current"
+          }
+        ]
+      },
+      "current_ingredients": [
+        "ibuprofen",
+        "naproxen"
+      ],
+      "review_status": "pending",
+      "expert_review": {
+        "role": null,
+        "reviewer_code": null,
+        "reviewed_at": null,
+        "overall_assessment": null,
+        "disagreement_notes": [],
+        "correction_notes": []
+      },
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": [
+        [
+          "ibuprofen",
+          "naproxen"
+        ]
+      ],
+      "polyGard_report": {
+        "status": "completed_with_limitations",
+        "extraction_status": "not_requested",
+        "normalization_status": "completed_with_unmatched",
+        "evidence_retrieval_status": "not_requested",
+        "interaction_check_status": "completed",
+        "interaction_pair_count": 1,
+        "interaction_findings_count": 1,
+        "ddinter_medication_mappings": [
+          {
+            "original_name": "ibuprofen",
+            "active_ingredient": "ibuprofen",
+            "status": "matched",
+            "ddinter_id": "DDInter900",
+            "ddinter_name": "Ibuprofen",
+            "candidate_ids": [
+              "DDInter900"
+            ],
+            "match_method": "exact_name",
+            "reason": null
+          },
+          {
+            "original_name": "naproxen",
+            "active_ingredient": "naproxen",
+            "status": "matched",
+            "ddinter_id": "DDInter1266",
+            "ddinter_name": "Naproxen",
+            "candidate_ids": [
+              "DDInter1266"
+            ],
+            "match_method": "exact_name",
+            "reason": null
+          }
+        ],
+        "dosage_reference_evidence": [],
+        "risk_assessment_status": "potential_risks_identified",
+        "patient_context_assessments": [
+          {
+            "domain": "allergy",
+            "status": "information_missing",
+            "message": "Allergy history is unknown. The prototype only compares exact normalized names and does not assess cross-reactivity.",
+            "missing_information": [
+              "Confirmed allergy history and reactions"
+            ]
+          },
+          {
+            "domain": "age_weight",
+            "status": "information_missing",
+            "message": "Age- and weight-dependent medication rules are not implemented; missing context cannot be assessed.",
+            "missing_information": [
+              "Patient weight (kg), if relevant"
+            ]
+          },
+          {
+            "domain": "kidney",
+            "status": "information_missing",
+            "message": "No kidney-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant kidney history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "liver",
+            "status": "information_missing",
+            "message": "No liver-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant liver history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "conditions",
+            "status": "provided_not_interpreted",
+            "message": "Medical conditions were supplied but are not evaluated against validated medication-specific rules.",
+            "missing_information": []
+          },
+          {
+            "domain": "pregnancy_lactation",
+            "status": "information_missing",
+            "message": "Pregnancy and breastfeeding information is unknown and no medication-specific checks are implemented.",
+            "missing_information": [
+              "Pregnancy status, if relevant",
+              "Breastfeeding status, if relevant"
+            ]
+          },
+          {
+            "domain": "dosage",
+            "status": "information_missing",
+            "message": "Dose or frequency details are missing for current medicines. The prototype does not compare reported doses with medication-specific references; any retrieved label sections are provided for professional review only.",
+            "missing_information": [
+              "Dose for ibuprofen",
+              "Frequency for ibuprofen",
+              "Dose for naproxen",
+              "Frequency for naproxen"
+            ]
+          }
+        ],
+        "clinical_validation_status": "incomplete",
+        "clinical_validation_note": "No independent pharmacist or physician validation has been completed.",
+        "medication_summary": [
+          {
+            "original_name": "ibuprofen",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "ibuprofen",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          },
+          {
+            "original_name": "naproxen",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "naproxen",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          }
+        ],
+        "potential_risks": [
+          {
+            "risk_type": "ddinter_listed_pair",
+            "medications": [
+              "ibuprofen",
+              "naproxen"
+            ],
+            "possible_effect": "DDInter 2.0 lists this medication pair at level(s): Moderate. The downloaded table does not provide a clinical mechanism or management recommendation, and this listing does not confirm applicability to the patient.",
+            "severity": "unknown",
+            "evidence": [],
+            "ddinter_records": [
+              {
+                "source": "DDInter 2.0",
+                "source_url": "https://ddinter2.scbdd.com/static/media/download/ddinter_downloads_code_R.csv",
+                "source_file": "ddinter_downloads_code_R.csv",
+                "source_row": 2809,
+                "ddinter_id_a": "DDInter1266",
+                "drug_a": "Naproxen",
+                "ddinter_id_b": "DDInter900",
+                "drug_b": "Ibuprofen",
+                "level": "Moderate"
+              }
+            ],
+            "ddinter_levels": [
+              "Moderate"
+            ],
+            "ddinter_level_conflict": false,
+            "ddinter_ingredient_id": null,
+            "patient_specific_factors": [],
+            "confidence": "limited",
+            "recommended_review": "Review the cited DDInter source records and assess the specific products, doses, and patient context with a qualified healthcare professional.",
+            "missing_information": [
+              "Clinical context and exact product details",
+              "Interaction mechanism and management information"
+            ]
+          }
+        ],
+        "extraction_findings": [],
+        "transcription_uncertainties": [],
+        "missing_information": [
+          "Allergy history is unknown",
+          "Breastfeeding status, if relevant",
+          "Confirmed allergy history and reactions",
+          "Dosage for ibuprofen",
+          "Dosage for naproxen",
+          "Dose for ibuprofen",
+          "Dose for naproxen",
+          "Frequency for ibuprofen",
+          "Frequency for naproxen",
+          "Patient weight (kg), if relevant",
+          "Pregnancy status, if relevant",
+          "Relevant kidney history and laboratory results, if applicable",
+          "Relevant laboratory results",
+          "Relevant liver history and laboratory results, if applicable",
+          "Reliable medication identifier for ibuprofen",
+          "Reliable medication identifier for naproxen",
+          "Route for ibuprofen",
+          "Route for naproxen"
+        ],
+        "evidence_sources_used": [],
+        "evidence_source_status": {
+          "DailyMed": "not_requested",
+          "openFDA": "not_requested",
+          "DrugCentral": "not_integrated"
+        },
+        "processing_warnings": [
+          "Offline clinician-review packet generation did not query drug-label APIs.",
+          "DDInter 2.0 is incomplete; an unlisted pair must not be interpreted as evidence that no interaction exists."
+        ],
+        "allergy_history_status": "unknown",
+        "requires_doctor_review": true,
+        "disclaimer": "Clinical decision-support prototype. Results require review by a qualified healthcare professional. This system does not diagnose or prescribe."
+      }
+    },
+    {
+      "case_id": "fictional-paracetamol-acetaminophen",
+      "description": "Adult with two medicine names that may represent the same active ingredient.",
+      "patient_data": {
+        "age": 48,
+        "medications": [
+          {
+            "name": "paracetamol",
+            "active_ingredient": "paracetamol",
+            "status": "current"
+          },
+          {
+            "name": "acetaminophen",
+            "active_ingredient": "acetaminophen",
+            "status": "current"
+          }
+        ]
+      },
+      "current_ingredients": [
+        "paracetamol",
+        "acetaminophen"
+      ],
+      "review_status": "pending",
+      "expert_review": {
+        "role": null,
+        "reviewer_code": null,
+        "reviewed_at": null,
+        "overall_assessment": null,
+        "disagreement_notes": [],
+        "correction_notes": []
+      },
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": [],
+      "polyGard_report": {
+        "status": "completed_with_limitations",
+        "extraction_status": "not_requested",
+        "normalization_status": "completed_with_unmatched",
+        "evidence_retrieval_status": "not_requested",
+        "interaction_check_status": "completed",
+        "interaction_pair_count": 0,
+        "interaction_findings_count": 0,
+        "ddinter_medication_mappings": [
+          {
+            "original_name": "paracetamol",
+            "active_ingredient": "paracetamol",
+            "status": "matched",
+            "ddinter_id": "DDInter14",
+            "ddinter_name": "Acetaminophen",
+            "candidate_ids": [
+              "DDInter14"
+            ],
+            "match_method": "curated_alias",
+            "reason": null
+          },
+          {
+            "original_name": "acetaminophen",
+            "active_ingredient": "acetaminophen",
+            "status": "matched",
+            "ddinter_id": "DDInter14",
+            "ddinter_name": "Acetaminophen",
+            "candidate_ids": [
+              "DDInter14"
+            ],
+            "match_method": "exact_name",
+            "reason": null
+          }
+        ],
+        "dosage_reference_evidence": [],
+        "risk_assessment_status": "potential_risks_identified",
+        "patient_context_assessments": [
+          {
+            "domain": "allergy",
+            "status": "information_missing",
+            "message": "Allergy history is unknown. The prototype only compares exact normalized names and does not assess cross-reactivity.",
+            "missing_information": [
+              "Confirmed allergy history and reactions"
+            ]
+          },
+          {
+            "domain": "age_weight",
+            "status": "information_missing",
+            "message": "Age- and weight-dependent medication rules are not implemented; missing context cannot be assessed.",
+            "missing_information": [
+              "Patient weight (kg), if relevant"
+            ]
+          },
+          {
+            "domain": "kidney",
+            "status": "information_missing",
+            "message": "No kidney-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant kidney history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "liver",
+            "status": "information_missing",
+            "message": "No liver-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant liver history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "conditions",
+            "status": "information_missing",
+            "message": "No medical conditions were supplied; condition-specific medication rules are not implemented.",
+            "missing_information": [
+              "Relevant medical conditions, if applicable"
+            ]
+          },
+          {
+            "domain": "pregnancy_lactation",
+            "status": "information_missing",
+            "message": "Pregnancy and breastfeeding information is unknown and no medication-specific checks are implemented.",
+            "missing_information": [
+              "Pregnancy status, if relevant",
+              "Breastfeeding status, if relevant"
+            ]
+          },
+          {
+            "domain": "dosage",
+            "status": "information_missing",
+            "message": "Dose or frequency details are missing for current medicines. The prototype does not compare reported doses with medication-specific references; any retrieved label sections are provided for professional review only.",
+            "missing_information": [
+              "Dose for paracetamol",
+              "Frequency for paracetamol",
+              "Dose for acetaminophen",
+              "Frequency for acetaminophen"
+            ]
+          }
+        ],
+        "clinical_validation_status": "incomplete",
+        "clinical_validation_note": "No independent pharmacist or physician validation has been completed.",
+        "medication_summary": [
+          {
+            "original_name": "paracetamol",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "paracetamol",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          },
+          {
+            "original_name": "acetaminophen",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "acetaminophen",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          }
+        ],
+        "potential_risks": [
+          {
+            "risk_type": "duplicate_active_ingredient",
+            "medications": [
+              "acetaminophen",
+              "paracetamol"
+            ],
+            "possible_effect": "These current medication entries map to the same DDInter ingredient ID (DDInter14, Acetaminophen). Confirm whether they are duplicate products or an intended combination.",
+            "severity": "unknown",
+            "evidence": [],
+            "ddinter_records": [],
+            "ddinter_levels": [],
+            "ddinter_level_conflict": false,
+            "ddinter_ingredient_id": "DDInter14",
+            "patient_specific_factors": [],
+            "confidence": "limited",
+            "recommended_review": "Verify both product ingredients and the intended total dose with a qualified healthcare professional.",
+            "missing_information": [
+              "Product and dosage-form confirmation",
+              "Intended total dose and schedule"
+            ]
+          }
+        ],
+        "extraction_findings": [],
+        "transcription_uncertainties": [],
+        "missing_information": [
+          "Allergy history is unknown",
+          "Breastfeeding status, if relevant",
+          "Confirmed allergy history and reactions",
+          "Dosage for acetaminophen",
+          "Dosage for paracetamol",
+          "Dose for acetaminophen",
+          "Dose for paracetamol",
+          "Frequency for acetaminophen",
+          "Frequency for paracetamol",
+          "Patient weight (kg), if relevant",
+          "Pregnancy status, if relevant",
+          "Relevant kidney history and laboratory results, if applicable",
+          "Relevant laboratory results",
+          "Relevant liver history and laboratory results, if applicable",
+          "Relevant medical conditions",
+          "Relevant medical conditions, if applicable",
+          "Reliable medication identifier for acetaminophen",
+          "Reliable medication identifier for paracetamol",
+          "Route for acetaminophen",
+          "Route for paracetamol"
+        ],
+        "evidence_sources_used": [],
+        "evidence_source_status": {
+          "DailyMed": "not_requested",
+          "openFDA": "not_requested",
+          "DrugCentral": "not_integrated"
+        },
+        "processing_warnings": [
+          "Offline clinician-review packet generation did not query drug-label APIs.",
+          "DDInter 2.0 is incomplete; an unlisted pair must not be interpreted as evidence that no interaction exists."
+        ],
+        "allergy_history_status": "unknown",
+        "requires_doctor_review": true,
+        "disclaimer": "Clinical decision-support prototype. Results require review by a qualified healthcare professional. This system does not diagnose or prescribe."
+      }
+    },
+    {
+      "case_id": "fictional-metformin-insulin",
+      "description": "Adult with diabetes; current metformin and unspecified insulin product.",
+      "patient_data": {
+        "age": 48,
+        "conditions": [
+          "diabetes"
+        ],
+        "medications": [
+          {
+            "name": "metformin",
+            "active_ingredient": "metformin",
+            "status": "current"
+          },
+          {
+            "name": "insulin",
+            "active_ingredient": "insulin",
+            "status": "current"
+          }
+        ]
+      },
+      "current_ingredients": [
+        "metformin",
+        "insulin"
+      ],
+      "review_status": "pending",
+      "expert_review": {
+        "role": null,
+        "reviewer_code": null,
+        "reviewed_at": null,
+        "overall_assessment": null,
+        "disagreement_notes": [],
+        "correction_notes": []
+      },
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": [],
+      "polyGard_report": {
+        "status": "completed_with_limitations",
+        "extraction_status": "not_requested",
+        "normalization_status": "completed_with_unmatched",
+        "evidence_retrieval_status": "not_requested",
+        "interaction_check_status": "incomplete",
+        "interaction_pair_count": 0,
+        "interaction_findings_count": 0,
+        "ddinter_medication_mappings": [
+          {
+            "original_name": "metformin",
+            "active_ingredient": "metformin",
+            "status": "matched",
+            "ddinter_id": "DDInter1164",
+            "ddinter_name": "Metformin",
+            "candidate_ids": [
+              "DDInter1164"
+            ],
+            "match_method": "exact_name",
+            "reason": null
+          },
+          {
+            "original_name": "insulin",
+            "active_ingredient": "insulin",
+            "status": "unmatched",
+            "ddinter_id": null,
+            "ddinter_name": null,
+            "candidate_ids": [],
+            "match_method": null,
+            "reason": "no_exact_ddinter_name"
+          }
+        ],
+        "dosage_reference_evidence": [],
+        "risk_assessment_status": "insufficient_evidence",
+        "patient_context_assessments": [
+          {
+            "domain": "allergy",
+            "status": "information_missing",
+            "message": "Allergy history is unknown. The prototype only compares exact normalized names and does not assess cross-reactivity.",
+            "missing_information": [
+              "Confirmed allergy history and reactions"
+            ]
+          },
+          {
+            "domain": "age_weight",
+            "status": "information_missing",
+            "message": "Age- and weight-dependent medication rules are not implemented; missing context cannot be assessed.",
+            "missing_information": [
+              "Patient weight (kg), if relevant"
+            ]
+          },
+          {
+            "domain": "kidney",
+            "status": "information_missing",
+            "message": "No kidney-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant kidney history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "liver",
+            "status": "information_missing",
+            "message": "No liver-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant liver history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "conditions",
+            "status": "provided_not_interpreted",
+            "message": "Medical conditions were supplied but are not evaluated against validated medication-specific rules.",
+            "missing_information": []
+          },
+          {
+            "domain": "pregnancy_lactation",
+            "status": "information_missing",
+            "message": "Pregnancy and breastfeeding information is unknown and no medication-specific checks are implemented.",
+            "missing_information": [
+              "Pregnancy status, if relevant",
+              "Breastfeeding status, if relevant"
+            ]
+          },
+          {
+            "domain": "dosage",
+            "status": "information_missing",
+            "message": "Dose or frequency details are missing for current medicines. The prototype does not compare reported doses with medication-specific references; any retrieved label sections are provided for professional review only.",
+            "missing_information": [
+              "Dose for metformin",
+              "Frequency for metformin",
+              "Dose for insulin",
+              "Frequency for insulin"
+            ]
+          }
+        ],
+        "clinical_validation_status": "incomplete",
+        "clinical_validation_note": "No independent pharmacist or physician validation has been completed.",
+        "medication_summary": [
+          {
+            "original_name": "metformin",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "metformin",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          },
+          {
+            "original_name": "insulin",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "insulin",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          }
+        ],
+        "potential_risks": [],
+        "extraction_findings": [],
+        "transcription_uncertainties": [],
+        "missing_information": [
+          "Allergy history is unknown",
+          "Breastfeeding status, if relevant",
+          "Confirmed allergy history and reactions",
+          "Dosage for insulin",
+          "Dosage for metformin",
+          "Dose for insulin",
+          "Dose for metformin",
+          "Frequency for insulin",
+          "Frequency for metformin",
+          "Patient weight (kg), if relevant",
+          "Pregnancy status, if relevant",
+          "Relevant kidney history and laboratory results, if applicable",
+          "Relevant laboratory results",
+          "Relevant liver history and laboratory results, if applicable",
+          "Reliable medication identifier for insulin",
+          "Reliable medication identifier for metformin",
+          "Route for insulin",
+          "Route for metformin"
+        ],
+        "evidence_sources_used": [],
+        "evidence_source_status": {
+          "DailyMed": "not_requested",
+          "openFDA": "not_requested",
+          "DrugCentral": "not_integrated"
+        },
+        "processing_warnings": [
+          "Offline clinician-review packet generation did not query drug-label APIs.",
+          "DDInter 2.0 is incomplete; an unlisted pair must not be interpreted as evidence that no interaction exists.",
+          "DDInter matching was unmatched for insulin: no_exact_ddinter_name."
+        ],
+        "allergy_history_status": "unknown",
+        "requires_doctor_review": true,
+        "disclaimer": "Clinical decision-support prototype. Results require review by a qualified healthcare professional. This system does not diagnose or prescribe."
+      }
+    },
+    {
+      "case_id": "fictional-lisinopril-spironolactone",
+      "description": "Adult with hypertension; current lisinopril and spironolactone.",
+      "patient_data": {
+        "age": 65,
+        "conditions": [
+          "hypertension"
+        ],
+        "medications": [
+          {
+            "name": "lisinopril",
+            "active_ingredient": "lisinopril",
+            "status": "current"
+          },
+          {
+            "name": "spironolactone",
+            "active_ingredient": "spironolactone",
+            "status": "current"
+          }
+        ]
+      },
+      "current_ingredients": [
+        "lisinopril",
+        "spironolactone"
+      ],
+      "review_status": "pending",
+      "expert_review": {
+        "role": null,
+        "reviewer_code": null,
+        "reviewed_at": null,
+        "overall_assessment": null,
+        "disagreement_notes": [],
+        "correction_notes": []
+      },
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": [],
+      "polyGard_report": {
+        "status": "completed_with_limitations",
+        "extraction_status": "not_requested",
+        "normalization_status": "completed_with_unmatched",
+        "evidence_retrieval_status": "not_requested",
+        "interaction_check_status": "completed",
+        "interaction_pair_count": 1,
+        "interaction_findings_count": 0,
+        "ddinter_medication_mappings": [
+          {
+            "original_name": "lisinopril",
+            "active_ingredient": "lisinopril",
+            "status": "matched",
+            "ddinter_id": "DDInter1079",
+            "ddinter_name": "Lisinopril",
+            "candidate_ids": [
+              "DDInter1079"
+            ],
+            "match_method": "exact_name",
+            "reason": null
+          },
+          {
+            "original_name": "spironolactone",
+            "active_ingredient": "spironolactone",
+            "status": "matched",
+            "ddinter_id": "DDInter1707",
+            "ddinter_name": "Spironolactone",
+            "candidate_ids": [
+              "DDInter1707"
+            ],
+            "match_method": "exact_name",
+            "reason": null
+          }
+        ],
+        "dosage_reference_evidence": [],
+        "risk_assessment_status": "insufficient_evidence",
+        "patient_context_assessments": [
+          {
+            "domain": "allergy",
+            "status": "information_missing",
+            "message": "Allergy history is unknown. The prototype only compares exact normalized names and does not assess cross-reactivity.",
+            "missing_information": [
+              "Confirmed allergy history and reactions"
+            ]
+          },
+          {
+            "domain": "age_weight",
+            "status": "information_missing",
+            "message": "Age- and weight-dependent medication rules are not implemented; missing context cannot be assessed.",
+            "missing_information": [
+              "Patient weight (kg), if relevant"
+            ]
+          },
+          {
+            "domain": "kidney",
+            "status": "information_missing",
+            "message": "No kidney-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant kidney history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "liver",
+            "status": "information_missing",
+            "message": "No liver-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant liver history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "conditions",
+            "status": "provided_not_interpreted",
+            "message": "Medical conditions were supplied but are not evaluated against validated medication-specific rules.",
+            "missing_information": []
+          },
+          {
+            "domain": "pregnancy_lactation",
+            "status": "information_missing",
+            "message": "Pregnancy and breastfeeding information is unknown and no medication-specific checks are implemented.",
+            "missing_information": [
+              "Pregnancy status, if relevant",
+              "Breastfeeding status, if relevant"
+            ]
+          },
+          {
+            "domain": "dosage",
+            "status": "information_missing",
+            "message": "Dose or frequency details are missing for current medicines. The prototype does not compare reported doses with medication-specific references; any retrieved label sections are provided for professional review only.",
+            "missing_information": [
+              "Dose for lisinopril",
+              "Frequency for lisinopril",
+              "Dose for spironolactone",
+              "Frequency for spironolactone"
+            ]
+          }
+        ],
+        "clinical_validation_status": "incomplete",
+        "clinical_validation_note": "No independent pharmacist or physician validation has been completed.",
+        "medication_summary": [
+          {
+            "original_name": "lisinopril",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "lisinopril",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          },
+          {
+            "original_name": "spironolactone",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "spironolactone",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          }
+        ],
+        "potential_risks": [],
+        "extraction_findings": [],
+        "transcription_uncertainties": [],
+        "missing_information": [
+          "Allergy history is unknown",
+          "Breastfeeding status, if relevant",
+          "Confirmed allergy history and reactions",
+          "Dosage for lisinopril",
+          "Dosage for spironolactone",
+          "Dose for lisinopril",
+          "Dose for spironolactone",
+          "Frequency for lisinopril",
+          "Frequency for spironolactone",
+          "Patient weight (kg), if relevant",
+          "Pregnancy status, if relevant",
+          "Relevant kidney history and laboratory results, if applicable",
+          "Relevant laboratory results",
+          "Relevant liver history and laboratory results, if applicable",
+          "Reliable medication identifier for lisinopril",
+          "Reliable medication identifier for spironolactone",
+          "Route for lisinopril",
+          "Route for spironolactone"
+        ],
+        "evidence_sources_used": [],
+        "evidence_source_status": {
+          "DailyMed": "not_requested",
+          "openFDA": "not_requested",
+          "DrugCentral": "not_integrated"
+        },
+        "processing_warnings": [
+          "Offline clinician-review packet generation did not query drug-label APIs.",
+          "DDInter 2.0 is incomplete; an unlisted pair must not be interpreted as evidence that no interaction exists."
+        ],
+        "allergy_history_status": "unknown",
+        "requires_doctor_review": true,
+        "disclaimer": "Clinical decision-support prototype. Results require review by a qualified healthcare professional. This system does not diagnose or prescribe."
+      }
+    },
+    {
+      "case_id": "fictional-warfarin-ibuprofen",
+      "description": "Adult taking current warfarin and ibuprofen.",
+      "patient_data": {
+        "age": 66,
+        "medications": [
+          {
+            "name": "warfarin",
+            "active_ingredient": "warfarin",
+            "status": "current"
+          },
+          {
+            "name": "ibuprofen",
+            "active_ingredient": "ibuprofen",
+            "status": "current"
+          }
+        ]
+      },
+      "current_ingredients": [
+        "warfarin",
+        "ibuprofen"
+      ],
+      "review_status": "pending",
+      "expert_review": {
+        "role": null,
+        "reviewer_code": null,
+        "reviewed_at": null,
+        "overall_assessment": null,
+        "disagreement_notes": [],
+        "correction_notes": []
+      },
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": [
+        [
+          "ibuprofen",
+          "warfarin"
+        ]
+      ],
+      "polyGard_report": {
+        "status": "completed_with_limitations",
+        "extraction_status": "not_requested",
+        "normalization_status": "completed_with_unmatched",
+        "evidence_retrieval_status": "not_requested",
+        "interaction_check_status": "completed",
+        "interaction_pair_count": 1,
+        "interaction_findings_count": 1,
+        "ddinter_medication_mappings": [
+          {
+            "original_name": "warfarin",
+            "active_ingredient": "warfarin",
+            "status": "matched",
+            "ddinter_id": "DDInter1951",
+            "ddinter_name": "Warfarin",
+            "candidate_ids": [
+              "DDInter1951"
+            ],
+            "match_method": "exact_name",
+            "reason": null
+          },
+          {
+            "original_name": "ibuprofen",
+            "active_ingredient": "ibuprofen",
+            "status": "matched",
+            "ddinter_id": "DDInter900",
+            "ddinter_name": "Ibuprofen",
+            "candidate_ids": [
+              "DDInter900"
+            ],
+            "match_method": "exact_name",
+            "reason": null
+          }
+        ],
+        "dosage_reference_evidence": [],
+        "risk_assessment_status": "potential_risks_identified",
+        "patient_context_assessments": [
+          {
+            "domain": "allergy",
+            "status": "information_missing",
+            "message": "Allergy history is unknown. The prototype only compares exact normalized names and does not assess cross-reactivity.",
+            "missing_information": [
+              "Confirmed allergy history and reactions"
+            ]
+          },
+          {
+            "domain": "age_weight",
+            "status": "information_missing",
+            "message": "Age- and weight-dependent medication rules are not implemented; missing context cannot be assessed.",
+            "missing_information": [
+              "Patient weight (kg), if relevant"
+            ]
+          },
+          {
+            "domain": "kidney",
+            "status": "information_missing",
+            "message": "No kidney-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant kidney history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "liver",
+            "status": "information_missing",
+            "message": "No liver-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant liver history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "conditions",
+            "status": "information_missing",
+            "message": "No medical conditions were supplied; condition-specific medication rules are not implemented.",
+            "missing_information": [
+              "Relevant medical conditions, if applicable"
+            ]
+          },
+          {
+            "domain": "pregnancy_lactation",
+            "status": "information_missing",
+            "message": "Pregnancy and breastfeeding information is unknown and no medication-specific checks are implemented.",
+            "missing_information": [
+              "Pregnancy status, if relevant",
+              "Breastfeeding status, if relevant"
+            ]
+          },
+          {
+            "domain": "dosage",
+            "status": "information_missing",
+            "message": "Dose or frequency details are missing for current medicines. The prototype does not compare reported doses with medication-specific references; any retrieved label sections are provided for professional review only.",
+            "missing_information": [
+              "Dose for warfarin",
+              "Frequency for warfarin",
+              "Dose for ibuprofen",
+              "Frequency for ibuprofen"
+            ]
+          }
+        ],
+        "clinical_validation_status": "incomplete",
+        "clinical_validation_note": "No independent pharmacist or physician validation has been completed.",
+        "medication_summary": [
+          {
+            "original_name": "warfarin",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "warfarin",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          },
+          {
+            "original_name": "ibuprofen",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "ibuprofen",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          }
+        ],
+        "potential_risks": [
+          {
+            "risk_type": "ddinter_listed_pair",
+            "medications": [
+              "warfarin",
+              "ibuprofen"
+            ],
+            "possible_effect": "DDInter 2.0 lists this medication pair at level(s): Major. The downloaded table does not provide a clinical mechanism or management recommendation, and this listing does not confirm applicability to the patient.",
+            "severity": "unknown",
+            "evidence": [],
+            "ddinter_records": [
+              {
+                "source": "DDInter 2.0",
+                "source_url": "https://ddinter2.scbdd.com/static/media/download/ddinter_downloads_code_B.csv",
+                "source_file": "ddinter_downloads_code_B.csv",
+                "source_row": 681,
+                "ddinter_id_a": "DDInter1951",
+                "drug_a": "Warfarin",
+                "ddinter_id_b": "DDInter900",
+                "drug_b": "Ibuprofen",
+                "level": "Major"
+              },
+              {
+                "source": "DDInter 2.0",
+                "source_url": "https://ddinter2.scbdd.com/static/media/download/ddinter_downloads_code_R.csv",
+                "source_file": "ddinter_downloads_code_R.csv",
+                "source_row": 2932,
+                "ddinter_id_a": "DDInter1951",
+                "drug_a": "Warfarin",
+                "ddinter_id_b": "DDInter900",
+                "drug_b": "Ibuprofen",
+                "level": "Major"
+              }
+            ],
+            "ddinter_levels": [
+              "Major"
+            ],
+            "ddinter_level_conflict": false,
+            "ddinter_ingredient_id": null,
+            "patient_specific_factors": [],
+            "confidence": "limited",
+            "recommended_review": "Review the cited DDInter source records and assess the specific products, doses, and patient context with a qualified healthcare professional.",
+            "missing_information": [
+              "Clinical context and exact product details",
+              "Interaction mechanism and management information"
+            ]
+          }
+        ],
+        "extraction_findings": [],
+        "transcription_uncertainties": [],
+        "missing_information": [
+          "Allergy history is unknown",
+          "Breastfeeding status, if relevant",
+          "Confirmed allergy history and reactions",
+          "Dosage for ibuprofen",
+          "Dosage for warfarin",
+          "Dose for ibuprofen",
+          "Dose for warfarin",
+          "Frequency for ibuprofen",
+          "Frequency for warfarin",
+          "Patient weight (kg), if relevant",
+          "Pregnancy status, if relevant",
+          "Relevant kidney history and laboratory results, if applicable",
+          "Relevant laboratory results",
+          "Relevant liver history and laboratory results, if applicable",
+          "Relevant medical conditions",
+          "Relevant medical conditions, if applicable",
+          "Reliable medication identifier for ibuprofen",
+          "Reliable medication identifier for warfarin",
+          "Route for ibuprofen",
+          "Route for warfarin"
+        ],
+        "evidence_sources_used": [],
+        "evidence_source_status": {
+          "DailyMed": "not_requested",
+          "openFDA": "not_requested",
+          "DrugCentral": "not_integrated"
+        },
+        "processing_warnings": [
+          "Offline clinician-review packet generation did not query drug-label APIs.",
+          "DDInter 2.0 is incomplete; an unlisted pair must not be interpreted as evidence that no interaction exists."
+        ],
+        "allergy_history_status": "unknown",
+        "requires_doctor_review": true,
+        "disclaimer": "Clinical decision-support prototype. Results require review by a qualified healthcare professional. This system does not diagnose or prescribe."
+      }
+    },
+    {
+      "case_id": "fictional-amlodipine-atorvastatin",
+      "description": "Adult taking current amlodipine and atorvastatin.",
+      "patient_data": {
+        "age": 58,
+        "medications": [
+          {
+            "name": "amlodipine",
+            "active_ingredient": "amlodipine",
+            "status": "current"
+          },
+          {
+            "name": "atorvastatin",
+            "active_ingredient": "atorvastatin",
+            "status": "current"
+          }
+        ]
+      },
+      "current_ingredients": [
+        "amlodipine",
+        "atorvastatin"
+      ],
+      "review_status": "pending",
+      "expert_review": {
+        "role": null,
+        "reviewer_code": null,
+        "reviewed_at": null,
+        "overall_assessment": null,
+        "disagreement_notes": [],
+        "correction_notes": []
+      },
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": [],
+      "polyGard_report": {
+        "status": "completed_with_limitations",
+        "extraction_status": "not_requested",
+        "normalization_status": "completed_with_unmatched",
+        "evidence_retrieval_status": "not_requested",
+        "interaction_check_status": "completed",
+        "interaction_pair_count": 1,
+        "interaction_findings_count": 0,
+        "ddinter_medication_mappings": [
+          {
+            "original_name": "amlodipine",
+            "active_ingredient": "amlodipine",
+            "status": "matched",
+            "ddinter_id": "DDInter79",
+            "ddinter_name": "Amlodipine",
+            "candidate_ids": [
+              "DDInter79"
+            ],
+            "match_method": "exact_name",
+            "reason": null
+          },
+          {
+            "original_name": "atorvastatin",
+            "active_ingredient": "atorvastatin",
+            "status": "matched",
+            "ddinter_id": "DDInter133",
+            "ddinter_name": "Atorvastatin",
+            "candidate_ids": [
+              "DDInter133"
+            ],
+            "match_method": "exact_name",
+            "reason": null
+          }
+        ],
+        "dosage_reference_evidence": [],
+        "risk_assessment_status": "insufficient_evidence",
+        "patient_context_assessments": [
+          {
+            "domain": "allergy",
+            "status": "information_missing",
+            "message": "Allergy history is unknown. The prototype only compares exact normalized names and does not assess cross-reactivity.",
+            "missing_information": [
+              "Confirmed allergy history and reactions"
+            ]
+          },
+          {
+            "domain": "age_weight",
+            "status": "information_missing",
+            "message": "Age- and weight-dependent medication rules are not implemented; missing context cannot be assessed.",
+            "missing_information": [
+              "Patient weight (kg), if relevant"
+            ]
+          },
+          {
+            "domain": "kidney",
+            "status": "information_missing",
+            "message": "No kidney-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant kidney history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "liver",
+            "status": "information_missing",
+            "message": "No liver-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant liver history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "conditions",
+            "status": "information_missing",
+            "message": "No medical conditions were supplied; condition-specific medication rules are not implemented.",
+            "missing_information": [
+              "Relevant medical conditions, if applicable"
+            ]
+          },
+          {
+            "domain": "pregnancy_lactation",
+            "status": "information_missing",
+            "message": "Pregnancy and breastfeeding information is unknown and no medication-specific checks are implemented.",
+            "missing_information": [
+              "Pregnancy status, if relevant",
+              "Breastfeeding status, if relevant"
+            ]
+          },
+          {
+            "domain": "dosage",
+            "status": "information_missing",
+            "message": "Dose or frequency details are missing for current medicines. The prototype does not compare reported doses with medication-specific references; any retrieved label sections are provided for professional review only.",
+            "missing_information": [
+              "Dose for amlodipine",
+              "Frequency for amlodipine",
+              "Dose for atorvastatin",
+              "Frequency for atorvastatin"
+            ]
+          }
+        ],
+        "clinical_validation_status": "incomplete",
+        "clinical_validation_note": "No independent pharmacist or physician validation has been completed.",
+        "medication_summary": [
+          {
+            "original_name": "amlodipine",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "amlodipine",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          },
+          {
+            "original_name": "atorvastatin",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "atorvastatin",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          }
+        ],
+        "potential_risks": [],
+        "extraction_findings": [],
+        "transcription_uncertainties": [],
+        "missing_information": [
+          "Allergy history is unknown",
+          "Breastfeeding status, if relevant",
+          "Confirmed allergy history and reactions",
+          "Dosage for amlodipine",
+          "Dosage for atorvastatin",
+          "Dose for amlodipine",
+          "Dose for atorvastatin",
+          "Frequency for amlodipine",
+          "Frequency for atorvastatin",
+          "Patient weight (kg), if relevant",
+          "Pregnancy status, if relevant",
+          "Relevant kidney history and laboratory results, if applicable",
+          "Relevant laboratory results",
+          "Relevant liver history and laboratory results, if applicable",
+          "Relevant medical conditions",
+          "Relevant medical conditions, if applicable",
+          "Reliable medication identifier for amlodipine",
+          "Reliable medication identifier for atorvastatin",
+          "Route for amlodipine",
+          "Route for atorvastatin"
+        ],
+        "evidence_sources_used": [],
+        "evidence_source_status": {
+          "DailyMed": "not_requested",
+          "openFDA": "not_requested",
+          "DrugCentral": "not_integrated"
+        },
+        "processing_warnings": [
+          "Offline clinician-review packet generation did not query drug-label APIs.",
+          "DDInter 2.0 is incomplete; an unlisted pair must not be interpreted as evidence that no interaction exists."
+        ],
+        "allergy_history_status": "unknown",
+        "requires_doctor_review": true,
+        "disclaimer": "Clinical decision-support prototype. Results require review by a qualified healthcare professional. This system does not diagnose or prescribe."
+      }
+    },
+    {
+      "case_id": "fictional-metformin-amlodipine",
+      "description": "Adult taking current metformin and amlodipine.",
+      "patient_data": {
+        "age": 52,
+        "medications": [
+          {
+            "name": "metformin",
+            "active_ingredient": "metformin",
+            "status": "current"
+          },
+          {
+            "name": "amlodipine",
+            "active_ingredient": "amlodipine",
+            "status": "current"
+          }
+        ]
+      },
+      "current_ingredients": [
+        "metformin",
+        "amlodipine"
+      ],
+      "review_status": "pending",
+      "expert_review": {
+        "role": null,
+        "reviewer_code": null,
+        "reviewed_at": null,
+        "overall_assessment": null,
+        "disagreement_notes": [],
+        "correction_notes": []
+      },
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": [
+        [
+          "amlodipine",
+          "metformin"
+        ]
+      ],
+      "polyGard_report": {
+        "status": "completed_with_limitations",
+        "extraction_status": "not_requested",
+        "normalization_status": "completed_with_unmatched",
+        "evidence_retrieval_status": "not_requested",
+        "interaction_check_status": "completed",
+        "interaction_pair_count": 1,
+        "interaction_findings_count": 1,
+        "ddinter_medication_mappings": [
+          {
+            "original_name": "metformin",
+            "active_ingredient": "metformin",
+            "status": "matched",
+            "ddinter_id": "DDInter1164",
+            "ddinter_name": "Metformin",
+            "candidate_ids": [
+              "DDInter1164"
+            ],
+            "match_method": "exact_name",
+            "reason": null
+          },
+          {
+            "original_name": "amlodipine",
+            "active_ingredient": "amlodipine",
+            "status": "matched",
+            "ddinter_id": "DDInter79",
+            "ddinter_name": "Amlodipine",
+            "candidate_ids": [
+              "DDInter79"
+            ],
+            "match_method": "exact_name",
+            "reason": null
+          }
+        ],
+        "dosage_reference_evidence": [],
+        "risk_assessment_status": "potential_risks_identified",
+        "patient_context_assessments": [
+          {
+            "domain": "allergy",
+            "status": "information_missing",
+            "message": "Allergy history is unknown. The prototype only compares exact normalized names and does not assess cross-reactivity.",
+            "missing_information": [
+              "Confirmed allergy history and reactions"
+            ]
+          },
+          {
+            "domain": "age_weight",
+            "status": "information_missing",
+            "message": "Age- and weight-dependent medication rules are not implemented; missing context cannot be assessed.",
+            "missing_information": [
+              "Patient weight (kg), if relevant"
+            ]
+          },
+          {
+            "domain": "kidney",
+            "status": "information_missing",
+            "message": "No kidney-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant kidney history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "liver",
+            "status": "information_missing",
+            "message": "No liver-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant liver history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "conditions",
+            "status": "information_missing",
+            "message": "No medical conditions were supplied; condition-specific medication rules are not implemented.",
+            "missing_information": [
+              "Relevant medical conditions, if applicable"
+            ]
+          },
+          {
+            "domain": "pregnancy_lactation",
+            "status": "information_missing",
+            "message": "Pregnancy and breastfeeding information is unknown and no medication-specific checks are implemented.",
+            "missing_information": [
+              "Pregnancy status, if relevant",
+              "Breastfeeding status, if relevant"
+            ]
+          },
+          {
+            "domain": "dosage",
+            "status": "information_missing",
+            "message": "Dose or frequency details are missing for current medicines. The prototype does not compare reported doses with medication-specific references; any retrieved label sections are provided for professional review only.",
+            "missing_information": [
+              "Dose for metformin",
+              "Frequency for metformin",
+              "Dose for amlodipine",
+              "Frequency for amlodipine"
+            ]
+          }
+        ],
+        "clinical_validation_status": "incomplete",
+        "clinical_validation_note": "No independent pharmacist or physician validation has been completed.",
+        "medication_summary": [
+          {
+            "original_name": "metformin",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "metformin",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          },
+          {
+            "original_name": "amlodipine",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "amlodipine",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          }
+        ],
+        "potential_risks": [
+          {
+            "risk_type": "ddinter_listed_pair",
+            "medications": [
+              "metformin",
+              "amlodipine"
+            ],
+            "possible_effect": "DDInter 2.0 lists this medication pair at level(s): Unknown. The downloaded table does not provide a clinical mechanism or management recommendation, and this listing does not confirm applicability to the patient.",
+            "severity": "unknown",
+            "evidence": [],
+            "ddinter_records": [
+              {
+                "source": "DDInter 2.0",
+                "source_url": "https://ddinter2.scbdd.com/static/media/download/ddinter_downloads_code_A.csv",
+                "source_file": "ddinter_downloads_code_A.csv",
+                "source_row": 44792,
+                "ddinter_id_a": "DDInter1164",
+                "drug_a": "Metformin",
+                "ddinter_id_b": "DDInter79",
+                "drug_b": "Amlodipine",
+                "level": "Unknown"
+              }
+            ],
+            "ddinter_levels": [
+              "Unknown"
+            ],
+            "ddinter_level_conflict": false,
+            "ddinter_ingredient_id": null,
+            "patient_specific_factors": [],
+            "confidence": "limited",
+            "recommended_review": "Review the cited DDInter source records and assess the specific products, doses, and patient context with a qualified healthcare professional.",
+            "missing_information": [
+              "Clinical context and exact product details",
+              "Interaction mechanism and management information"
+            ]
+          }
+        ],
+        "extraction_findings": [],
+        "transcription_uncertainties": [],
+        "missing_information": [
+          "Allergy history is unknown",
+          "Breastfeeding status, if relevant",
+          "Confirmed allergy history and reactions",
+          "Dosage for amlodipine",
+          "Dosage for metformin",
+          "Dose for amlodipine",
+          "Dose for metformin",
+          "Frequency for amlodipine",
+          "Frequency for metformin",
+          "Patient weight (kg), if relevant",
+          "Pregnancy status, if relevant",
+          "Relevant kidney history and laboratory results, if applicable",
+          "Relevant laboratory results",
+          "Relevant liver history and laboratory results, if applicable",
+          "Relevant medical conditions",
+          "Relevant medical conditions, if applicable",
+          "Reliable medication identifier for amlodipine",
+          "Reliable medication identifier for metformin",
+          "Route for amlodipine",
+          "Route for metformin"
+        ],
+        "evidence_sources_used": [],
+        "evidence_source_status": {
+          "DailyMed": "not_requested",
+          "openFDA": "not_requested",
+          "DrugCentral": "not_integrated"
+        },
+        "processing_warnings": [
+          "Offline clinician-review packet generation did not query drug-label APIs.",
+          "DDInter 2.0 is incomplete; an unlisted pair must not be interpreted as evidence that no interaction exists."
+        ],
+        "allergy_history_status": "unknown",
+        "requires_doctor_review": true,
+        "disclaimer": "Clinical decision-support prototype. Results require review by a qualified healthcare professional. This system does not diagnose or prescribe."
+      }
+    },
+    {
+      "case_id": "fictional-unmatched-local-medicine",
+      "description": "Adult taking metformin and an unidentified fictional local-brand medicine.",
+      "patient_data": {
+        "age": 30,
+        "medications": [
+          {
+            "name": "metformin",
+            "active_ingredient": "metformin",
+            "status": "current"
+          },
+          {
+            "name": "fictional local medicine",
+            "status": "current"
+          }
+        ]
+      },
+      "current_ingredients": [
+        "metformin"
+      ],
+      "review_status": "pending",
+      "expert_review": {
+        "role": null,
+        "reviewer_code": null,
+        "reviewed_at": null,
+        "overall_assessment": null,
+        "disagreement_notes": [],
+        "correction_notes": []
+      },
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": [],
+      "polyGard_report": {
+        "status": "completed_with_limitations",
+        "extraction_status": "not_requested",
+        "normalization_status": "completed_with_unmatched",
+        "evidence_retrieval_status": "not_requested",
+        "interaction_check_status": "incomplete",
+        "interaction_pair_count": 0,
+        "interaction_findings_count": 0,
+        "ddinter_medication_mappings": [
+          {
+            "original_name": "metformin",
+            "active_ingredient": "metformin",
+            "status": "matched",
+            "ddinter_id": "DDInter1164",
+            "ddinter_name": "Metformin",
+            "candidate_ids": [
+              "DDInter1164"
+            ],
+            "match_method": "exact_name",
+            "reason": null
+          },
+          {
+            "original_name": "fictional local medicine",
+            "active_ingredient": null,
+            "status": "unmatched",
+            "ddinter_id": null,
+            "ddinter_name": null,
+            "candidate_ids": [],
+            "match_method": null,
+            "reason": "active_ingredient_missing"
+          }
+        ],
+        "dosage_reference_evidence": [],
+        "risk_assessment_status": "insufficient_evidence",
+        "patient_context_assessments": [
+          {
+            "domain": "allergy",
+            "status": "information_missing",
+            "message": "Allergy history is unknown. The prototype only compares exact normalized names and does not assess cross-reactivity.",
+            "missing_information": [
+              "Confirmed allergy history and reactions"
+            ]
+          },
+          {
+            "domain": "age_weight",
+            "status": "information_missing",
+            "message": "Age- and weight-dependent medication rules are not implemented; missing context cannot be assessed.",
+            "missing_information": [
+              "Patient weight (kg), if relevant"
+            ]
+          },
+          {
+            "domain": "kidney",
+            "status": "information_missing",
+            "message": "No kidney-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant kidney history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "liver",
+            "status": "information_missing",
+            "message": "No liver-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant liver history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "conditions",
+            "status": "information_missing",
+            "message": "No medical conditions were supplied; condition-specific medication rules are not implemented.",
+            "missing_information": [
+              "Relevant medical conditions, if applicable"
+            ]
+          },
+          {
+            "domain": "pregnancy_lactation",
+            "status": "information_missing",
+            "message": "Pregnancy and breastfeeding information is unknown and no medication-specific checks are implemented.",
+            "missing_information": [
+              "Pregnancy status, if relevant",
+              "Breastfeeding status, if relevant"
+            ]
+          },
+          {
+            "domain": "dosage",
+            "status": "information_missing",
+            "message": "Dose or frequency details are missing for current medicines. The prototype does not compare reported doses with medication-specific references; any retrieved label sections are provided for professional review only.",
+            "missing_information": [
+              "Dose for metformin",
+              "Frequency for metformin",
+              "Dose for fictional local medicine",
+              "Frequency for fictional local medicine"
+            ]
+          }
+        ],
+        "clinical_validation_status": "incomplete",
+        "clinical_validation_note": "No independent pharmacist or physician validation has been completed.",
+        "medication_summary": [
+          {
+            "original_name": "metformin",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "metformin",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          },
+          {
+            "original_name": "fictional local medicine",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": null,
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          }
+        ],
+        "potential_risks": [],
+        "extraction_findings": [],
+        "transcription_uncertainties": [],
+        "missing_information": [
+          "Allergy history is unknown",
+          "Breastfeeding status, if relevant",
+          "Confirmed active ingredient for fictional local medicine",
+          "Confirmed allergy history and reactions",
+          "Dosage for fictional local medicine",
+          "Dosage for metformin",
+          "Dose for fictional local medicine",
+          "Dose for metformin",
+          "Frequency for fictional local medicine",
+          "Frequency for metformin",
+          "Patient weight (kg), if relevant",
+          "Pregnancy status, if relevant",
+          "Relevant kidney history and laboratory results, if applicable",
+          "Relevant laboratory results",
+          "Relevant liver history and laboratory results, if applicable",
+          "Relevant medical conditions",
+          "Relevant medical conditions, if applicable",
+          "Reliable medication identifier for fictional local medicine",
+          "Reliable medication identifier for metformin",
+          "Route for fictional local medicine",
+          "Route for metformin"
+        ],
+        "evidence_sources_used": [],
+        "evidence_source_status": {
+          "DailyMed": "not_requested",
+          "openFDA": "not_requested",
+          "DrugCentral": "not_integrated"
+        },
+        "processing_warnings": [
+          "Offline clinician-review packet generation did not query drug-label APIs.",
+          "DDInter 2.0 is incomplete; an unlisted pair must not be interpreted as evidence that no interaction exists.",
+          "DDInter matching was unmatched for fictional local medicine: active_ingredient_missing."
+        ],
+        "allergy_history_status": "unknown",
+        "requires_doctor_review": true,
+        "disclaimer": "Clinical decision-support prototype. Results require review by a qualified healthcare professional. This system does not diagnose or prescribe."
+      }
+    },
+    {
+      "case_id": "fictional-previous-warfarin-current-aspirin",
+      "description": "Warfarin is previous; aspirin is current and is the only interaction-eligible medicine.",
+      "patient_data": {
+        "age": 72,
+        "medications": [
+          {
+            "name": "warfarin",
+            "active_ingredient": "warfarin",
+            "status": "previous"
+          },
+          {
+            "name": "aspirin",
+            "active_ingredient": "aspirin",
+            "status": "current"
+          }
+        ]
+      },
+      "current_ingredients": [
+        "aspirin"
+      ],
+      "review_status": "pending",
+      "expert_review": {
+        "role": null,
+        "reviewer_code": null,
+        "reviewed_at": null,
+        "overall_assessment": null,
+        "disagreement_notes": [],
+        "correction_notes": []
+      },
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": [],
+      "polyGard_report": {
+        "status": "completed_with_limitations",
+        "extraction_status": "not_requested",
+        "normalization_status": "completed_with_unmatched",
+        "evidence_retrieval_status": "not_requested",
+        "interaction_check_status": "completed",
+        "interaction_pair_count": 0,
+        "interaction_findings_count": 0,
+        "ddinter_medication_mappings": [
+          {
+            "original_name": "aspirin",
+            "active_ingredient": "aspirin",
+            "status": "matched",
+            "ddinter_id": "DDInter20",
+            "ddinter_name": "Acetylsalicylic acid",
+            "candidate_ids": [
+              "DDInter20"
+            ],
+            "match_method": "curated_alias",
+            "reason": null
+          }
+        ],
+        "dosage_reference_evidence": [],
+        "risk_assessment_status": "insufficient_evidence",
+        "patient_context_assessments": [
+          {
+            "domain": "allergy",
+            "status": "information_missing",
+            "message": "Allergy history is unknown. The prototype only compares exact normalized names and does not assess cross-reactivity.",
+            "missing_information": [
+              "Confirmed allergy history and reactions"
+            ]
+          },
+          {
+            "domain": "age_weight",
+            "status": "information_missing",
+            "message": "Age- and weight-dependent medication rules are not implemented; missing context cannot be assessed.",
+            "missing_information": [
+              "Patient weight (kg), if relevant"
+            ]
+          },
+          {
+            "domain": "kidney",
+            "status": "information_missing",
+            "message": "No kidney-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant kidney history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "liver",
+            "status": "information_missing",
+            "message": "No liver-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant liver history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "conditions",
+            "status": "information_missing",
+            "message": "No medical conditions were supplied; condition-specific medication rules are not implemented.",
+            "missing_information": [
+              "Relevant medical conditions, if applicable"
+            ]
+          },
+          {
+            "domain": "pregnancy_lactation",
+            "status": "information_missing",
+            "message": "Pregnancy and breastfeeding information is unknown and no medication-specific checks are implemented.",
+            "missing_information": [
+              "Pregnancy status, if relevant",
+              "Breastfeeding status, if relevant"
+            ]
+          },
+          {
+            "domain": "dosage",
+            "status": "information_missing",
+            "message": "Dose or frequency details are missing for current medicines. The prototype does not compare reported doses with medication-specific references; any retrieved label sections are provided for professional review only.",
+            "missing_information": [
+              "Dose for aspirin",
+              "Frequency for aspirin"
+            ]
+          }
+        ],
+        "clinical_validation_status": "incomplete",
+        "clinical_validation_note": "No independent pharmacist or physician validation has been completed.",
+        "medication_summary": [
+          {
+            "original_name": "warfarin",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "warfarin",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "previous",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          },
+          {
+            "original_name": "aspirin",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "aspirin",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          }
+        ],
+        "potential_risks": [],
+        "extraction_findings": [],
+        "transcription_uncertainties": [],
+        "missing_information": [
+          "Allergy history is unknown",
+          "Breastfeeding status, if relevant",
+          "Confirmed allergy history and reactions",
+          "Dosage for aspirin",
+          "Dosage for warfarin",
+          "Dose for aspirin",
+          "Frequency for aspirin",
+          "Frequency for warfarin",
+          "Patient weight (kg), if relevant",
+          "Pregnancy status, if relevant",
+          "Relevant kidney history and laboratory results, if applicable",
+          "Relevant laboratory results",
+          "Relevant liver history and laboratory results, if applicable",
+          "Relevant medical conditions",
+          "Relevant medical conditions, if applicable",
+          "Reliable medication identifier for aspirin",
+          "Reliable medication identifier for warfarin",
+          "Route for aspirin",
+          "Route for warfarin"
+        ],
+        "evidence_sources_used": [],
+        "evidence_source_status": {
+          "DailyMed": "not_requested",
+          "openFDA": "not_requested",
+          "DrugCentral": "not_integrated"
+        },
+        "processing_warnings": [
+          "Offline clinician-review packet generation did not query drug-label APIs.",
+          "DDInter 2.0 is incomplete; an unlisted pair must not be interpreted as evidence that no interaction exists."
+        ],
+        "allergy_history_status": "unknown",
+        "requires_doctor_review": true,
+        "disclaimer": "Clinical decision-support prototype. Results require review by a qualified healthcare professional. This system does not diagnose or prescribe."
+      }
+    },
+    {
+      "case_id": "fictional-ambiguous-local-brand",
+      "description": "Adult taking metformin and an unidentified fictional local-brand product.",
+      "patient_data": {
+        "age": 34,
+        "medications": [
+          {
+            "name": "metformin",
+            "active_ingredient": "metformin",
+            "status": "current"
+          },
+          {
+            "name": "fictional brand Z",
+            "status": "current"
+          }
+        ]
+      },
+      "current_ingredients": [
+        "metformin"
+      ],
+      "validation_focus": [
+        "ambiguous_or_unmatched_medication_handling"
+      ],
+      "review_status": "pending",
+      "expert_review": {
+        "role": null,
+        "reviewer_code": null,
+        "reviewed_at": null,
+        "overall_assessment": null,
+        "disagreement_notes": [],
+        "correction_notes": []
+      },
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": [],
+      "polyGard_report": {
+        "status": "completed_with_limitations",
+        "extraction_status": "not_requested",
+        "normalization_status": "completed_with_unmatched",
+        "evidence_retrieval_status": "not_requested",
+        "interaction_check_status": "incomplete",
+        "interaction_pair_count": 0,
+        "interaction_findings_count": 0,
+        "ddinter_medication_mappings": [
+          {
+            "original_name": "metformin",
+            "active_ingredient": "metformin",
+            "status": "matched",
+            "ddinter_id": "DDInter1164",
+            "ddinter_name": "Metformin",
+            "candidate_ids": [
+              "DDInter1164"
+            ],
+            "match_method": "exact_name",
+            "reason": null
+          },
+          {
+            "original_name": "fictional brand Z",
+            "active_ingredient": null,
+            "status": "unmatched",
+            "ddinter_id": null,
+            "ddinter_name": null,
+            "candidate_ids": [],
+            "match_method": null,
+            "reason": "active_ingredient_missing"
+          }
+        ],
+        "dosage_reference_evidence": [],
+        "risk_assessment_status": "insufficient_evidence",
+        "patient_context_assessments": [
+          {
+            "domain": "allergy",
+            "status": "information_missing",
+            "message": "Allergy history is unknown. The prototype only compares exact normalized names and does not assess cross-reactivity.",
+            "missing_information": [
+              "Confirmed allergy history and reactions"
+            ]
+          },
+          {
+            "domain": "age_weight",
+            "status": "information_missing",
+            "message": "Age- and weight-dependent medication rules are not implemented; missing context cannot be assessed.",
+            "missing_information": [
+              "Patient weight (kg), if relevant"
+            ]
+          },
+          {
+            "domain": "kidney",
+            "status": "information_missing",
+            "message": "No kidney-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant kidney history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "liver",
+            "status": "information_missing",
+            "message": "No liver-related history or recognized laboratory result was supplied. The prototype cannot determine whether testing is clinically indicated.",
+            "missing_information": [
+              "Relevant liver history and laboratory results, if applicable"
+            ]
+          },
+          {
+            "domain": "conditions",
+            "status": "information_missing",
+            "message": "No medical conditions were supplied; condition-specific medication rules are not implemented.",
+            "missing_information": [
+              "Relevant medical conditions, if applicable"
+            ]
+          },
+          {
+            "domain": "pregnancy_lactation",
+            "status": "information_missing",
+            "message": "Pregnancy and breastfeeding information is unknown and no medication-specific checks are implemented.",
+            "missing_information": [
+              "Pregnancy status, if relevant",
+              "Breastfeeding status, if relevant"
+            ]
+          },
+          {
+            "domain": "dosage",
+            "status": "information_missing",
+            "message": "Dose or frequency details are missing for current medicines. The prototype does not compare reported doses with medication-specific references; any retrieved label sections are provided for professional review only.",
+            "missing_information": [
+              "Dose for metformin",
+              "Frequency for metformin",
+              "Dose for fictional brand Z",
+              "Frequency for fictional brand Z"
+            ]
+          }
+        ],
+        "clinical_validation_status": "incomplete",
+        "clinical_validation_note": "No independent pharmacist or physician validation has been completed.",
+        "medication_summary": [
+          {
+            "original_name": "metformin",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": "metformin",
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          },
+          {
+            "original_name": "fictional brand Z",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": null,
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          }
+        ],
+        "potential_risks": [],
+        "extraction_findings": [],
+        "transcription_uncertainties": [],
+        "missing_information": [
+          "Allergy history is unknown",
+          "Breastfeeding status, if relevant",
+          "Confirmed active ingredient for fictional brand Z",
+          "Confirmed allergy history and reactions",
+          "Dosage for fictional brand Z",
+          "Dosage for metformin",
+          "Dose for fictional brand Z",
+          "Dose for metformin",
+          "Frequency for fictional brand Z",
+          "Frequency for metformin",
+          "Patient weight (kg), if relevant",
+          "Pregnancy status, if relevant",
+          "Relevant kidney history and laboratory results, if applicable",
+          "Relevant laboratory results",
+          "Relevant liver history and laboratory results, if applicable",
+          "Relevant medical conditions",
+          "Relevant medical conditions, if applicable",
+          "Reliable medication identifier for fictional brand Z",
+          "Reliable medication identifier for metformin",
+          "Route for fictional brand Z",
+          "Route for metformin"
+        ],
+        "evidence_sources_used": [],
+        "evidence_source_status": {
+          "DailyMed": "not_requested",
+          "openFDA": "not_requested",
+          "DrugCentral": "not_integrated"
+        },
+        "processing_warnings": [
+          "Offline clinician-review packet generation did not query drug-label APIs.",
+          "DDInter 2.0 is incomplete; an unlisted pair must not be interpreted as evidence that no interaction exists.",
+          "DDInter matching was unmatched for fictional brand Z: active_ingredient_missing."
+        ],
+        "allergy_history_status": "unknown",
+        "requires_doctor_review": true,
+        "disclaimer": "Clinical decision-support prototype. Results require review by a qualified healthcare professional. This system does not diagnose or prescribe."
+      }
+    },
+    {
+      "case_id": "fictional-pregnancy-organ-function-context",
+      "description": "Fictional adult with reported possible pregnancy, kidney history, and supplied laboratory values.",
+      "patient_data": {
+        "age": 31,
+        "weight_kg": 61,
+        "pregnancy_status": "possibly_pregnant",
+        "breastfeeding_status": "unknown",
+        "conditions": [
+          "chronic kidney disease"
+        ],
+        "lab_results": {
+          "eGFR": "value supplied for review",
+          "creatinine": "value supplied for review",
+          "ALT": "value supplied for review",
+          "AST": "value supplied for review",
+          "bilirubin": "value supplied for review"
+        },
+        "medications": [
+          {
+            "name": "fictional medicine",
+            "status": "current"
+          }
+        ]
+      },
+      "current_ingredients": [],
+      "validation_focus": [
+        "pregnancy_and_breastfeeding_context",
+        "kidney_and_liver_context_not_interpreted"
+      ],
+      "review_status": "pending",
+      "expert_review": {
+        "role": null,
+        "reviewer_code": null,
+        "reviewed_at": null,
+        "overall_assessment": null,
+        "disagreement_notes": [],
+        "correction_notes": []
+      },
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": [],
+      "polyGard_report": {
+        "status": "completed_with_limitations",
+        "extraction_status": "not_requested",
+        "normalization_status": "completed_with_unmatched",
+        "evidence_retrieval_status": "not_requested",
+        "interaction_check_status": "incomplete",
+        "interaction_pair_count": 0,
+        "interaction_findings_count": 0,
+        "ddinter_medication_mappings": [
+          {
+            "original_name": "fictional medicine",
+            "active_ingredient": null,
+            "status": "unmatched",
+            "ddinter_id": null,
+            "ddinter_name": null,
+            "candidate_ids": [],
+            "match_method": null,
+            "reason": "active_ingredient_missing"
+          }
+        ],
+        "dosage_reference_evidence": [],
+        "risk_assessment_status": "insufficient_evidence",
+        "patient_context_assessments": [
+          {
+            "domain": "allergy",
+            "status": "information_missing",
+            "message": "Allergy history is unknown. The prototype only compares exact normalized names and does not assess cross-reactivity.",
+            "missing_information": [
+              "Confirmed allergy history and reactions"
+            ]
+          },
+          {
+            "domain": "age_weight",
+            "status": "provided_not_interpreted",
+            "message": "Age and weight were supplied but are not compared against validated medication-specific rules.",
+            "missing_information": []
+          },
+          {
+            "domain": "kidney",
+            "status": "provided_not_interpreted",
+            "message": "Related history or laboratory values were supplied but are not interpreted; no organ-function or medication-adjustment rules are implemented.",
+            "missing_information": []
+          },
+          {
+            "domain": "liver",
+            "status": "provided_not_interpreted",
+            "message": "Related history or laboratory values were supplied but are not interpreted; no organ-function or medication-adjustment rules are implemented.",
+            "missing_information": []
+          },
+          {
+            "domain": "conditions",
+            "status": "provided_not_interpreted",
+            "message": "Medical conditions were supplied but are not evaluated against validated medication-specific rules.",
+            "missing_information": []
+          },
+          {
+            "domain": "pregnancy_lactation",
+            "status": "review_needed",
+            "message": "Pregnancy or breastfeeding is reported. The prototype has no validated medication-specific pregnancy or lactation rules; obtain qualified professional review.",
+            "missing_information": [
+              "Breastfeeding status, if relevant"
+            ]
+          },
+          {
+            "domain": "dosage",
+            "status": "information_missing",
+            "message": "Dose or frequency details are missing for current medicines. The prototype does not compare reported doses with medication-specific references; any retrieved label sections are provided for professional review only.",
+            "missing_information": [
+              "Dose for fictional medicine",
+              "Frequency for fictional medicine"
+            ]
+          }
+        ],
+        "clinical_validation_status": "incomplete",
+        "clinical_validation_note": "No independent pharmacist or physician validation has been completed.",
+        "medication_summary": [
+          {
+            "original_name": "fictional medicine",
+            "normalized_name": null,
+            "rx_cui": null,
+            "active_ingredient": null,
+            "dosage": null,
+            "frequency": null,
+            "route": null,
+            "status": "current",
+            "start_date": null,
+            "stop_date": null,
+            "normalization_status": "unmatched",
+            "match_type": null,
+            "match_confidence": "none",
+            "candidate_names": [],
+            "candidate_rx_cuis": []
+          }
+        ],
+        "potential_risks": [],
+        "extraction_findings": [],
+        "transcription_uncertainties": [],
+        "missing_information": [
+          "Allergy history is unknown",
+          "Breastfeeding status, if relevant",
+          "Confirmed active ingredient for fictional medicine",
+          "Confirmed allergy history and reactions",
+          "Dosage for fictional medicine",
+          "Dose for fictional medicine",
+          "Frequency for fictional medicine",
+          "Reliable medication identifier for fictional medicine",
+          "Route for fictional medicine"
+        ],
+        "evidence_sources_used": [],
+        "evidence_source_status": {
+          "DailyMed": "not_requested",
+          "openFDA": "not_requested",
+          "DrugCentral": "not_integrated"
+        },
+        "processing_warnings": [
+          "Offline clinician-review packet generation did not query drug-label APIs.",
+          "DDInter 2.0 is incomplete; an unlisted pair must not be interpreted as evidence that no interaction exists.",
+          "DDInter matching was unmatched for fictional medicine: active_ingredient_missing."
+        ],
+        "allergy_history_status": "unknown",
+        "requires_doctor_review": true,
+        "disclaimer": "Clinical decision-support prototype. Results require review by a qualified healthcare professional. This system does not diagnose or prescribe."
+      }
+    }
+  ]
+}

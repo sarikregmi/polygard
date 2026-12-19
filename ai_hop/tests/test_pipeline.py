@@ -2,6 +2,7 @@ from ai.interaction_analysis import analyze_risks
 from ai.medication_normalizer import NormalizedMedication
 from ai.report_generator import generate_report
 from app import find_medication_conflicts, merge_lab_results
+from schemas.evidence import EvidenceItem
 
 
 def test_duplicate_active_ingredient_is_flagged():
@@ -39,6 +40,31 @@ def test_report_is_json_compatible():
     assert report["status"] == "completed_with_limitations"
     assert report["requires_doctor_review"] is True
     assert report["transcription_uncertainties"] == ["Text was ambiguous"]
+
+
+def test_report_keeps_dosage_label_reference_separate_from_risks():
+    reference = EvidenceItem(
+        source="DailyMed",
+        subject_medication="medicine a",
+        url="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abc",
+        description="Dosage and Administration: product label reference.",
+        identifier="abc",
+        evidence_type="drug_label_dosage",
+    )
+
+    report = generate_report(
+        normalized_medications=[],
+        risks=[],
+        uncertainties=[],
+        missing_information=[],
+        sources_used=["DailyMed"],
+        dosage_reference_evidence=[reference],
+    )
+
+    assert report["dosage_reference_evidence"][0]["evidence_type"] == (
+        "drug_label_dosage"
+    )
+    assert report["potential_risks"] == []
 
 
 def test_empty_findings_are_marked_insufficient_not_safe():

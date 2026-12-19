@@ -245,7 +245,8 @@ def _dosage_assessment(
             message=(
                 "Dose or frequency details are missing for current medicines. "
                 "The prototype does not compare reported doses with "
-                "medication-specific references."
+                "medication-specific references; any retrieved label sections "
+                "are provided for professional review only."
             ),
             missing_information=missing,
         )
@@ -253,8 +254,9 @@ def _dosage_assessment(
         domain="dosage",
         status="provided_not_interpreted",
         message=(
-            "Dose and frequency were supplied but are not validated against "
-            "medication-specific prescribing references."
+            "Dose and frequency were supplied. Retrieved label sections, if any, "
+            "are reference-only; the prototype does not compare them with the "
+            "reported regimen or validate prescribing appropriateness."
         ),
     )
 

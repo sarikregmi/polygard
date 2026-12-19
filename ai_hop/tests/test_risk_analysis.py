@@ -54,6 +54,27 @@ def test_label_text_is_not_reported_as_a_pairwise_interaction():
     assert not any(risk.risk_type == "drug_drug_interaction" for risk in risks)
 
 
+def test_dosage_label_reference_is_not_misclassified_as_a_risk():
+    evidence = [
+        {
+            "source": "DailyMed",
+            "subject_medication": "medicine a",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abc",
+            "description": "Dosage and Administration: see product labeling.",
+            "identifier": "abc",
+            "evidence_type": "drug_label_dosage",
+        }
+    ]
+
+    risks = analyze_risks(
+        [medication("medicine a")],
+        {"allergies": []},
+        evidence,
+    )
+
+    assert risks == []
+
+
 def test_aspirin_and_warfarin_do_not_trigger_unsupported_hardcoded_rule():
     risks = analyze_risks(
         [medication("aspirin"), medication("warfarin")],
