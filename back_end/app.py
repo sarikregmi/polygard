@@ -1,5 +1,9 @@
+from flask_cors import CORS
+import os
+from functools import wraps
 
 from flask import Flask, jsonify, request
+from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from models import (
@@ -8,16 +12,106 @@ from models import (
     Condition,
     Medication,
     Doctor,
-    DoctorVerification
+    DoctorVerification,
+    Admin
 )
 
 app = Flask(__name__)
+CORS(app)
 
+# ==============================
 # DATABASE CONFIGURATION
+# ==============================
+
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///polyguard.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.config["SECRET_KEY"] = os.environ.get(
+    "POLYGUARD_SECRET_KEY",
+    "polyguard-local-development-secret"
+)
 
 db.init_app(app)
+
+
+# ==============================
+# TOKEN GENERATOR
+# ==============================
+
+def generate_token(user_id, role):
+    serializer = URLSafeTimedSerializer(
+        app.config["SECRET_KEY"],
+        salt=f"polyguard-{role}-auth"
+    )
+
+    return serializer.dumps({
+        "user_id": user_id,
+        "role": role
+    })
+
+
+# ==============================
+# DOCTOR AUTHENTICATION
+# ==============================
+
+def doctor_required(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+
+        auth_header = request.headers.get("Authorization", "")
+
+        if not auth_header.startswith("Bearer "):
+            return jsonify({
+                "error": "Authentication token required"
+            }), 401
+
+        token = auth_header.split(" ", 1)[1].strip()
+
+        if not token:
+            return jsonify({
+                "error": "Authentication token required"
+            }), 401
+
+        serializer = URLSafeTimedSerializer(
+            app.config["SECRET_KEY"],
+            salt="polyguard-doctor-auth"
+        )
+
+        try:
+            payload = serializer.loads(token, max_age=3600)
+
+        except SignatureExpired:
+            return jsonify({
+                "error": "Token expired. Please login again."
+            }), 401
+
+        except BadSignature:
+            return jsonify({
+                "error": "Invalid authentication token"
+            }), 401
+
+        if payload.get("role") != "doctor":
+            return jsonify({
+                "error": "Doctor access required"
+            }), 403
+
+        doctor = db.session.get(
+            Doctor,
+            payload.get("user_id")
+        )
+
+        if not doctor:
+            return jsonify({
+                "error": "Doctor account not found"
+            }), 401
+
+        if doctor.verification_status != "verified":
+            return jsonify({
+                "error": "Doctor account is not verified"
+            }), 403
+
+        return func(*args, **kwargs)
+
+    return wrapper
 
 
 # ==============================
@@ -70,25 +164,34 @@ def database_status():
 # ==============================
 
 @app.route("/api/patients", methods=["POST"])
+@doctor_required
 def register_patient():
 
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict):
-        return jsonify({"error": "A valid JSON object is required"}), 400
+        return jsonify({
+            "error": "A valid JSON object is required"
+        }), 400
 
     name = data.get("name")
     age = data.get("age")
     gender = data.get("gender")
 
     if not isinstance(name, str) or not name.strip():
-        return jsonify({"error": "Patient name is required"}), 400
+        return jsonify({
+            "error": "Patient name is required"
+        }), 400
 
     if isinstance(age, bool) or not isinstance(age, int):
-        return jsonify({"error": "Age must be a whole number"}), 400
+        return jsonify({
+            "error": "Age must be a whole number"
+        }), 400
 
     if age < 0 or age > 120:
-        return jsonify({"error": "Age must be between 0 and 120"}), 400
+        return jsonify({
+            "error": "Age must be between 0 and 120"
+        }), 400
 
     patient = Patient(
         name=name.strip(),
@@ -112,7 +215,9 @@ def register_patient():
 
     except Exception:
         db.session.rollback()
-        return jsonify({"error": "Unable to register patient"}), 500
+        return jsonify({
+            "error": "Unable to register patient"
+        }), 500
 
 
 # ==============================
@@ -120,9 +225,12 @@ def register_patient():
 # ==============================
 
 @app.route("/api/patients", methods=["GET"])
+@doctor_required
 def get_patients():
 
-    patients = Patient.query.order_by(Patient.id.desc()).all()
+    patients = Patient.query.order_by(
+        Patient.id.desc()
+    ).all()
 
     return jsonify({
         "total": len(patients),
@@ -139,26 +247,36 @@ def get_patients():
 
 
 # ==============================
-# ADD CONDITION TO PATIENT
+# ADD CONDITION
 # ==============================
 
-@app.route("/api/patients/<int:patient_id>/conditions", methods=["POST"])
+@app.route(
+    "/api/patients/<int:patient_id>/conditions",
+    methods=["POST"]
+)
+@doctor_required
 def add_condition(patient_id):
 
     patient = db.session.get(Patient, patient_id)
 
     if not patient:
-        return jsonify({"error": "Patient not found"}), 404
+        return jsonify({
+            "error": "Patient not found"
+        }), 404
 
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict):
-        return jsonify({"error": "Valid JSON is required"}), 400
+        return jsonify({
+            "error": "Valid JSON is required"
+        }), 400
 
     name = data.get("name")
 
     if not isinstance(name, str) or not name.strip():
-        return jsonify({"error": "Condition name is required"}), 400
+        return jsonify({
+            "error": "Condition name is required"
+        }), 400
 
     condition = Condition(
         name=name.strip(),
@@ -180,20 +298,28 @@ def add_condition(patient_id):
 
     except Exception:
         db.session.rollback()
-        return jsonify({"error": "Unable to add condition"}), 500
+        return jsonify({
+            "error": "Unable to add condition"
+        }), 500
 
 
 # ==============================
 # GET PATIENT CONDITIONS
 # ==============================
 
-@app.route("/api/patients/<int:patient_id>/conditions", methods=["GET"])
+@app.route(
+    "/api/patients/<int:patient_id>/conditions",
+    methods=["GET"]
+)
+@doctor_required
 def get_conditions(patient_id):
 
     patient = db.session.get(Patient, patient_id)
 
     if not patient:
-        return jsonify({"error": "Patient not found"}), 404
+        return jsonify({
+            "error": "Patient not found"
+        }), 404
 
     return jsonify({
         "patient_id": patient.id,
@@ -209,34 +335,48 @@ def get_conditions(patient_id):
 
 
 # ==============================
-# ADD MEDICATION TO PATIENT
+# ADD MEDICATION
 # ==============================
 
-@app.route("/api/patients/<int:patient_id>/medications", methods=["POST"])
+@app.route(
+    "/api/patients/<int:patient_id>/medications",
+    methods=["POST"]
+)
+@doctor_required
 def add_medication(patient_id):
 
     patient = db.session.get(Patient, patient_id)
 
     if not patient:
-        return jsonify({"error": "Patient not found"}), 404
+        return jsonify({
+            "error": "Patient not found"
+        }), 404
 
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict):
-        return jsonify({"error": "Valid JSON is required"}), 400
+        return jsonify({
+            "error": "Valid JSON is required"
+        }), 400
 
     name = data.get("name")
     dosage = data.get("dosage")
     frequency = data.get("frequency")
 
     if not isinstance(name, str) or not name.strip():
-        return jsonify({"error": "Medication name is required"}), 400
+        return jsonify({
+            "error": "Medication name is required"
+        }), 400
 
     if dosage is not None and not isinstance(dosage, str):
-        return jsonify({"error": "Dosage must be text"}), 400
+        return jsonify({
+            "error": "Dosage must be text"
+        }), 400
 
     if frequency is not None and not isinstance(frequency, str):
-        return jsonify({"error": "Frequency must be text"}), 400
+        return jsonify({
+            "error": "Frequency must be text"
+        }), 400
 
     medication = Medication(
         name=name.strip(),
@@ -262,20 +402,28 @@ def add_medication(patient_id):
 
     except Exception:
         db.session.rollback()
-        return jsonify({"error": "Unable to add medication"}), 500
+        return jsonify({
+            "error": "Unable to add medication"
+        }), 500
 
 
 # ==============================
 # GET PATIENT MEDICATIONS
 # ==============================
 
-@app.route("/api/patients/<int:patient_id>/medications", methods=["GET"])
+@app.route(
+    "/api/patients/<int:patient_id>/medications",
+    methods=["GET"]
+)
+@doctor_required
 def get_medications(patient_id):
 
     patient = db.session.get(Patient, patient_id)
 
     if not patient:
-        return jsonify({"error": "Patient not found"}), 404
+        return jsonify({
+            "error": "Patient not found"
+        }), 404
 
     return jsonify({
         "patient_id": patient.id,
@@ -293,24 +441,32 @@ def get_medications(patient_id):
 
 
 # ==============================
-# DELETE PATIENT MEDICATION
+# DELETE MEDICATION
 # ==============================
 
 @app.route(
     "/api/patients/<int:patient_id>/medications/<int:medication_id>",
     methods=["DELETE"]
 )
+@doctor_required
 def delete_medication(patient_id, medication_id):
 
     patient = db.session.get(Patient, patient_id)
 
     if not patient:
-        return jsonify({"error": "Patient not found"}), 404
+        return jsonify({
+            "error": "Patient not found"
+        }), 404
 
-    medication = db.session.get(Medication, medication_id)
+    medication = db.session.get(
+        Medication,
+        medication_id
+    )
 
     if not medication or medication.patient_id != patient_id:
-        return jsonify({"error": "Medication not found"}), 404
+        return jsonify({
+            "error": "Medication not found"
+        }), 404
 
     try:
         db.session.delete(medication)
@@ -366,11 +522,11 @@ def create_demo_doctors():
 
     for data in demo_doctors:
 
-        existing_doctor = Doctor.query.filter_by(
+        existing = Doctor.query.filter_by(
             registration_number=data["registration_number"]
         ).first()
 
-        if existing_doctor:
+        if existing:
             continue
 
         doctor = Doctor(
@@ -388,6 +544,39 @@ def create_demo_doctors():
 
 
 # ==============================
+# CREATE INITIAL ADMIN
+# ==============================
+
+def create_admin():
+
+    email = "admin@polyguard.demo"
+
+    existing = Admin.query.filter_by(
+        email=email
+    ).first()
+
+    if existing:
+        print("Admin account already exists.")
+        return
+
+    admin = Admin(
+        full_name="PolyGuard Admin",
+        email=email,
+        password_hash=generate_password_hash("Admin@12345"),
+        is_active=True
+    )
+
+    try:
+        db.session.add(admin)
+        db.session.commit()
+        print("Initial admin account created.")
+
+    except Exception:
+        db.session.rollback()
+        print("Unable to create admin account.")
+
+
+# ==============================
 # DOCTOR REGISTRATION
 # ==============================
 
@@ -397,7 +586,9 @@ def register_doctor():
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict):
-        return jsonify({"error": "A valid JSON object is required"}), 400
+        return jsonify({
+            "error": "A valid JSON object is required"
+        }), 400
 
     full_name = data.get("full_name")
     email = data.get("email")
@@ -407,14 +598,18 @@ def register_doctor():
     if not all(isinstance(value, str) for value in [
         full_name, email, registration_number, password
     ]):
-        return jsonify({"error": "All fields are required"}), 400
+        return jsonify({
+            "error": "All fields are required"
+        }), 400
 
     full_name = full_name.strip()
     email = email.strip().lower()
     registration_number = registration_number.strip()
 
     if not full_name or not email or not registration_number or not password:
-        return jsonify({"error": "All fields are required"}), 400
+        return jsonify({
+            "error": "All fields are required"
+        }), 400
 
     if len(password) < 8:
         return jsonify({
@@ -422,7 +617,9 @@ def register_doctor():
         }), 400
 
     if Doctor.query.filter_by(email=email).first():
-        return jsonify({"error": "Email already registered"}), 409
+        return jsonify({
+            "error": "Email already registered"
+        }), 409
 
     if Doctor.query.filter_by(
         registration_number=registration_number
@@ -457,12 +654,13 @@ def register_doctor():
 
     except Exception:
         db.session.rollback()
-        return jsonify({"error": "Registration failed"}), 500
+        return jsonify({
+            "error": "Registration failed"
+        }), 500
 
 
 # ==============================
 # DOCTOR LOGIN
-# LOGIN WITH DOCTOR ID OR EMAIL
 # ==============================
 
 @app.route("/api/doctors/login", methods=["POST"])
@@ -471,7 +669,9 @@ def doctor_login():
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict):
-        return jsonify({"error": "Valid JSON is required"}), 400
+        return jsonify({
+            "error": "Valid JSON is required"
+        }), 400
 
     login_id = data.get("login_id")
     password = data.get("password")
@@ -488,7 +688,6 @@ def doctor_login():
             "error": "Doctor ID/email and password are required"
         }), 400
 
-    # Search by registration number OR email
     doctor = Doctor.query.filter(
         (Doctor.registration_number == login_id) |
         (Doctor.email == login_id.lower())
@@ -499,16 +698,14 @@ def doctor_login():
             "error": "Invalid login credentials"
         }), 401
 
-    # Check password
     if not check_password_hash(doctor.password_hash, password):
         return jsonify({
             "error": "Invalid login credentials"
         }), 401
 
-    # Check verification status
     if doctor.verification_status == "pending":
         return jsonify({
-            "error": "Your account is awaiting admin verification",
+            "error": "Your account is awaiting verification",
             "verification_status": "pending"
         }), 403
 
@@ -523,14 +720,76 @@ def doctor_login():
             "error": "Account verification status is invalid"
         }), 403
 
+    token = generate_token(doctor.id, "doctor")
+
     return jsonify({
         "message": "Login successful",
+        "token": token,
         "doctor": {
             "id": doctor.id,
             "full_name": doctor.full_name,
             "email": doctor.email,
             "registration_number": doctor.registration_number,
-            "verification_status": doctor.verification_status
+            "verification_status": doctor.verification_status,
+            "role": "doctor"
+        }
+    }), 200
+
+
+# ==============================
+# ADMIN LOGIN
+# ==============================
+
+@app.route("/api/admin/login", methods=["POST"])
+def admin_login():
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({
+            "error": "Valid JSON is required"
+        }), 400
+
+    email = data.get("email")
+    password = data.get("password")
+
+    if not isinstance(email, str) or not isinstance(password, str):
+        return jsonify({
+            "error": "Email and password are required"
+        }), 400
+
+    email = email.strip().lower()
+
+    if not email or not password:
+        return jsonify({
+            "error": "Email and password are required"
+        }), 400
+
+    admin = Admin.query.filter_by(email=email).first()
+
+    if not admin or not check_password_hash(
+        admin.password_hash,
+        password
+    ):
+        return jsonify({
+            "error": "Invalid email or password"
+        }), 401
+
+    if not admin.is_active:
+        return jsonify({
+            "error": "Admin account is inactive"
+        }), 403
+
+    token = generate_token(admin.id, "admin")
+
+    return jsonify({
+        "message": "Admin login successful",
+        "token": token,
+        "admin": {
+            "id": admin.id,
+            "full_name": admin.full_name,
+            "email": admin.email,
+            "role": "admin"
         }
     }), 200
 
@@ -544,5 +803,6 @@ if __name__ == "__main__":
     with app.app_context():
         db.create_all()
         create_demo_doctors()
+        create_admin()
 
     app.run(debug=True, port=5001)
