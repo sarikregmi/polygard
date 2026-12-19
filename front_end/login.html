@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doctor sign in – Polygard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="patient.css">
+<link rel="stylesheet" href="login.css">
+</head>
+<body class="auth">
+<aside class="side">
+  <div class="brand"><span class="mark" aria-hidden="true"></span>Polygard</div>
+  <div>
+    <h1>One medication history, every hospital.</h1>
+    <p>Access is for licensed doctors only. Each account is tied to a verified doctor license, so every entry in a patient's record can be traced to the doctor who made it.</p>
+  </div>
+</aside>
+
+<main class="panel-wrap">
+  <div class="box">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="in">Sign in</button>
+      <button role="tab" aria-selected="false" data-t="up">Create account</button>
+    </div>
+
+    <form id="inForm" class="pane" novalidate>
+      <label for="liId">Doctor ID or email</label>
+      <input id="liId" autocomplete="username" placeholder="DR-NP-10482 or name@gmail.com">
+      <label for="liPw">Password</label>
+      <div class="pw"><input id="liPw" type="password" autocomplete="current-password"><button type="button" class="show" data-for="liPw">Show</button></div>
+      <p id="inMsg" class="msg" role="alert"></p>
+      <button type="submit" class="wide">Sign in</button>
+      <p class="demo">Demo: ID <b>DR-NP-10482</b>, password <b>Demo@12345</b></p>
+    </form>
+
+    <form id="upForm" class="pane" hidden novalidate>
+      <p class="step"><b>Step 1 of 2.</b> Your details</p>
+      <div id="s1">
+        <label for="suName">Full name, as on your license</label>
+        <input id="suName" autocomplete="name">
+        <label for="suMail">Email (Gmail works)</label>
+        <input id="suMail" type="email" autocomplete="email" placeholder="name@gmail.com">
+        <label for="suLic">License registration number</label>
+        <input id="suLic" placeholder="As printed on your license card">
+        <label for="suHosp">Hospital</label>
+        <input id="suHosp" autocomplete="organization">
+        <label for="suPw">Create password</label>
+        <div class="pw"><input id="suPw" type="password" autocomplete="new-password"><button type="button" class="show" data-for="suPw">Show</button></div>
+        <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+        <p id="pwHint" class="fine">At least 10 characters, with a number and a symbol.</p>
+        <label for="suPw2">Confirm password</label>
+        <input id="suPw2" type="password" autocomplete="new-password">
+        <p id="s1Msg" class="msg" role="alert"></p>
+        <button type="button" class="wide" id="next">Continue to license scan</button>
+      </div>
+
+      <div id="s2" hidden>
+        <p class="step"><b>Step 2 of 2.</b> Scan your doctor license card</p>
+        <label class="drop" for="card" id="drop">
+          <input id="card" type="file" accept="image/*,application/pdf" capture="environment">
+          <span id="dropTxt">Take a photo or choose a file. Front of the card, all four corners visible, no glare.</span>
+          <img id="prev" alt="Preview of your license card" hidden>
+        </label>
+        <p id="s2Msg" class="msg" role="alert"></p>
+        <label class="chk"><input type="checkbox" id="agree"> I confirm this is my own license and I will use this account only for patients under my care.</label>
+        <div class="two"><button type="button" class="ghost" id="back">Back</button><button type="submit">Create account</button></div>
+      </div>
+    </form>
+
+    <div id="done" class="pane" hidden>
+      <h2>Account request received</h2>
+      <p>Your doctor ID is <b class="did big" id="newId"></b>. Save it, you will use it to sign in.</p>
+      <p>Your account is <b>pending verification</b>. You can open patient records once your license has been checked against the medical council register.</p>
+      <button type="button" class="wide" id="toIn">Go to sign in</button>
+    </div>
+  </div>
+</main>
+<script src="login.js"></script>
+</body>
+</html>
