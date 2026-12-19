@@ -47,9 +47,9 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-echo "PolyGuard frontend: http://localhost:8000/patient.html"
+echo "PolyGuard frontend: http://localhost:8000"
 if [[ -n "${LAN_IP:-}" ]]; then
-    echo "LAN frontend: http://$LAN_IP:8000/patient.html"
+    echo "LAN frontend: http://$LAN_IP:8000"
     echo "LAN API health: http://$LAN_IP:5001/api/health"
 else
     echo "LAN URL: replace <LAN-IP> with this computer's local network address."

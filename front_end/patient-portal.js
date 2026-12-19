@@ -1,6 +1,11 @@
+const isForwardedPort = location.hostname.endsWith(".devtunnels.ms") &&
+    location.hostname.includes("-8000.");
+const apiHost = isForwardedPort
+    ? location.hostname.replace("-8000.", "-5001.")
+    : `${location.hostname || "127.0.0.1"}:5001`;
 const API = window.POLYGARD_API_URL ||
     `http${location.protocol === "https:" ? "s" : ""}://` +
-    `${location.hostname || "127.0.0.1"}:5001/api`;
+    `${apiHost}/api`;
 const $ = selector => document.querySelector(selector);
 
 const accessForm = $("#patientAccessForm");
