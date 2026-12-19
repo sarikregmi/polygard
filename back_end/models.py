@@ -10,7 +10,9 @@ db = SQLAlchemy()
 # ==============================
 
 class Patient(db.Model):
+    
     id = db.Column(db.Integer, primary_key=True)
+    medical_id = db.Column(db.String(30), unique=True, nullable=True)
     name = db.Column(db.String(100), nullable=False)
     age = db.Column(db.Integer, nullable=False)
     gender = db.Column(db.String(20))
