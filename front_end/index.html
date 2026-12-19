@@ -1,15 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Polygard</title>
-    <meta
-      name="description"
-      content="Polypharmacy awareness, medication safety and medication review resources for older adults, caregivers, students and healthcare professionals."
-    />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polygard – Shared medication record for hospitals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
 </head>
 <body>
-    
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span>Polygard</div>
+  <div class="who">
+    <span id="hospital">City General Hospital</span>
+    <span class="sep"></span>
+    <span id="doctor">Dr. A. Sharma</span><span class="sep"></span><span>Doctor ID <b id="docId">DR-NP-10482</b></span>
+  </div>
+</header>
+
+<main>
+  <section class="lookup" aria-labelledby="h-lookup">
+    <h1 id="h-lookup">Open a patient record</h1>
+    <p class="lede">Enter the patient's national medical ID. Every view and edit is logged against your name.</p>
+    <form id="idForm" autocomplete="off">
+      <label for="mid">Medical ID</label>
+      <div class="row">
+        <input id="mid" name="mid" placeholder="e.g. NP-2041-7788-3" inputmode="text" required>
+        <button type="submit">Open record</button>
+      </div>
+      <p id="idMsg" class="msg" role="status"></p>
+    </form>
+    <p class="demo">Demo build: use <button type="button" class="link" id="fill">NP-2041-7788-3</button> to see a sample record. All data on this page is fictional.</p>
+  </section>
+
+  <section id="record" class="record" hidden>
+    <div class="patient">
+      <div>
+        <h2 id="pName"></h2>
+        <p id="pMeta"></p>
+      </div>
+      <div class="badge" id="polyBadge"></div>
+    </div>
+
+    <div class="grid">
+      <div class="main">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="meds">Medications</button>
+          <button role="tab" aria-selected="false" data-tab="cond">Conditions</button>
+          <button role="tab" aria-selected="false" data-tab="rep">Reports</button>
+          <button role="tab" aria-selected="false" data-tab="add">Add entry</button>
+        </div>
+        <div id="tab-meds" class="panel"><label for="docFilter">Show medicines prescribed by</label><select id="docFilter"></select><div id="medTbl"></div></div>
+        <div id="tab-cond" class="panel" hidden></div>
+        <div id="tab-rep" class="panel" hidden></div>
+        <div id="tab-add" class="panel" hidden>
+          <form id="addForm">
+            <label for="kind">Entry type</label>
+            <select id="kind"><option value="note">Clinical note</option><option value="med">New medication</option><option value="cond">Condition</option></select>
+            <label for="text">Details</label>
+            <textarea id="text" rows="4" required placeholder="Drug, dose and frequency, or the clinical finding"></textarea>
+            <button type="submit">Save to patient record</button>
+            <p id="addMsg" class="msg" role="status"></p>
+          </form>
+        </div>
+      </div>
+
+      <aside class="alerts" aria-labelledby="h-al">
+        <h3 id="h-al">Interaction check</h3>
+        <ul id="alertList"></ul>
+        <p class="fine">Demo rules only. Production alerts should come from your licensed drug-interaction database.</p>
+      </aside>
+    </div>
+
+    <h3 class="tl-h">Recent activity</h3>
+    <ol id="timeline" class="timeline"></ol>
+  </section>
+</main>
+<script src="app.js"></script>
 </body>
 </html>
