@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient access | Polygard</title>
+  <meta name="description" content="View your Polygard medication record using the details provided by your doctor.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="patient-portal-page">
+  <header class="patient-portal-header">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span>Polygard</a>
+    <nav aria-label="Patient portal">
+      <a href="index.html">Home</a>
+      <a href="login.html">Doctor login</a>
+    </nav>
+  </header>
+
+  <main class="wrap patient-access">
+    <div class="patient-access-card">
+      <p class="eyebrow">Patient access</p>
+      <h1 class="sec">View your medication record</h1>
+      <p>Enter the Medical ID, phone number, and email address your doctor has on file.</p>
+      <p class="patient-access-help">Enter the details exactly as your doctor recorded them. The portal does not send verification codes or email the Medical ID.</p>
+      <form id="patientAccessForm" class="patient-access-form">
+        <label for="portalMedicalId">Medical ID</label>
+        <input id="portalMedicalId" name="medical_id" autocomplete="off" placeholder="e.g. NP-6789-3826-3" required>
+        <label for="portalPhone">Phone number</label>
+        <input id="portalPhone" name="phone" type="tel" autocomplete="tel" required>
+        <label for="portalEmail">Email address</label>
+        <input id="portalEmail" name="email" type="email" autocomplete="email" required>
+        <button type="submit">View my record</button>
+      </form>
+      <p id="patientAccessMsg" class="patient-access-message" role="status"></p>
+      <div id="patientPortalRecord" class="patient-portal-record" hidden aria-live="polite">
+        <h2 id="portalPatientName"></h2>
+        <p id="portalPatientMeta"></p>
+        <h3>Conditions</h3>
+        <ul id="portalConditions"></ul>
+        <h3>Medications</h3>
+        <ul id="portalMedications"></ul>
+        <button id="patientAccessAgain" type="button" class="btn-line">View another record</button>
+      </div>
+    </div>
+  </main>
+  <script src="patient-portal.js"></script>
+</body>
+</html>

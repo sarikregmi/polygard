@@ -27,7 +27,7 @@
 
     <form id="inForm" class="pane" novalidate>
       <label for="liId">Doctor ID or email</label>
-      <input id="liId" autocomplete="username" placeholder="DR-NP-10482 or name@gmail.com">
+      <input id="liId" autocomplete="username" placeholder="DOC001 or name@gmail.com">
       <label for="liPw">Password</label>
       <div class="pw"><input id="liPw" type="password" autocomplete="current-password"><button type="button" class="show" data-for="liPw">Show</button></div>
       <p id="inMsg" class="msg" role="alert"></p>
@@ -43,12 +43,10 @@
       <input id="suMail" type="email" autocomplete="email" placeholder="name@gmail.com">
       <label for="suLic">License registration number</label>
       <input id="suLic" placeholder="Your medical council registration number">
-      <label for="suHosp">Hospital</label>
-      <input id="suHosp" autocomplete="organization">
       <label for="suPw">Create password</label>
       <div class="pw"><input id="suPw" type="password" autocomplete="new-password"><button type="button" class="show" data-for="suPw">Show</button></div>
       <div class="meter" aria-hidden="true"><i id="bar"></i></div>
-      <p id="pwHint" class="fine">At least 10 characters, with a number and a symbol.</p>
+      <p id="pwHint" class="fine">At least 8 characters.</p>
       <label for="suPw2">Confirm password</label>
       <input id="suPw2" type="password" autocomplete="new-password">
       <p id="s1Msg" class="msg" role="alert"></p>

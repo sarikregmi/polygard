@@ -22,61 +22,160 @@
 </header>
 
 <main>
-  <section class="lookup" aria-labelledby="h-lookup">
-    <h1 id="h-lookup">Open a patient record</h1>
-    <p class="lede">Enter the patient's national medical ID. Every view and edit is logged against your name.</p>
-    <form id="idForm" autocomplete="off">
-      <label for="mid">Medical ID</label>
-      <div class="row">
-        <input id="mid" name="mid" placeholder="e.g. NP-6789-3826-3" inputmode="text" required>
-        <button type="submit">Open record</button>
+  <div class="tabs page-tabs" role="tablist" aria-label="Patient tools">
+    <button id="lookupTab" role="tab" aria-selected="true" aria-controls="lookupView" data-page-tab="lookup">Patient records</button>
+    <button id="addPatientTab" role="tab" aria-selected="false" aria-controls="newPatientView" data-page-tab="add-patient">Add patient</button>
+  </div>
+
+  <div id="lookupView" role="tabpanel" aria-labelledby="lookupTab">
+    <section class="lookup" aria-labelledby="h-lookup">
+      <h1 id="h-lookup">Open a patient record</h1>
+      <p class="lede">Enter the patient's national medical ID. Every view and edit is logged against your name.</p>
+      <form id="idForm" autocomplete="off">
+        <label for="mid">Medical ID</label>
+        <div class="row">
+          <input id="mid" name="mid" placeholder="e.g. NP-6789-3826-3" inputmode="text" required>
+          <button type="submit">Open record</button>
+        </div>
+        <p id="idMsg" class="msg" role="status"></p>
+      </form>
+      <p class="demo">Demo build: use <button type="button" class="link" id="fill">NP-6789-3826-3</button> to see a temporary sample record. All data on this page is fictional.</p>
+    </section>
+
+    <section id="record" class="record" hidden>
+      <div class="patient">
+        <div>
+          <h2 id="pName"></h2>
+          <p id="pMeta"></p>
+        </div>
+        <div class="patient-actions">
+          <div class="badge" id="polyBadge"></div>
+          <button type="button" id="addMedicationAction">Add medication</button>
+        </div>
       </div>
-      <p id="idMsg" class="msg" role="status"></p>
+      <details class="contact-editor">
+        <summary>Patient portal contact details</summary>
+        <p class="fine">Optional. These details are not verified, and the Medical ID is not emailed yet.</p>
+        <form id="patientContactForm">
+          <label for="contactPhone">Phone number</label>
+          <input id="contactPhone" name="phone" type="tel" autocomplete="tel">
+          <label for="contactEmail">Email address</label>
+          <input id="contactEmail" name="email" type="email" autocomplete="email">
+          <button type="submit">Save contact details</button>
+          <p id="contactMsg" class="msg" role="status"></p>
+        </form>
+      </details>
+
+      <div class="grid">
+        <div class="main">
+          <div id="recordTabs" class="tabs" role="tablist">
+            <button role="tab" aria-selected="true" data-tab="meds">Medications</button>
+            <button role="tab" aria-selected="false" data-tab="cond">Conditions</button>
+            <button role="tab" aria-selected="false" data-tab="notes">Notes</button>
+            <button role="tab" aria-selected="false" data-tab="rep">Reports</button>
+            <button role="tab" aria-selected="false" data-tab="add">Add entry</button>
+          </div>
+          <div id="tab-meds" class="panel"><label for="docFilter">Show medicines prescribed by</label><select id="docFilter"></select><div id="medTbl"></div></div>
+          <div id="tab-cond" class="panel" hidden></div>
+          <div id="tab-notes" class="panel" hidden>
+            <h3>Clinical notes</h3>
+            <p id="notesMsg" class="msg" role="status"></p>
+            <div id="notesList"></div>
+          </div>
+          <div id="tab-rep" class="panel" hidden></div>
+          <div id="tab-add" class="panel" hidden>
+            <form id="addForm">
+              <label for="kind">Entry type</label>
+              <select id="kind"><option value="note">Clinical note</option><option value="med">Add medication</option><option value="cond">Condition</option></select>
+              <div id="entryDetails">
+                <label for="text">Clinical note</label>
+                <textarea id="text" rows="4" maxlength="10000" required placeholder="Enter a clinical note"></textarea>
+              </div>
+              <section id="medicationFields" class="med-assistant" hidden>
+                <h3>Medication name assistant</h3>
+                <p class="fine">Search RxNorm for matching names. Confirm the product and strength before saving; suggestions are not prescribing advice.</p>
+                <label for="medName">Medication name</label>
+                <div class="row">
+                  <input id="medName" autocomplete="off" placeholder="Start typing a medicine name">
+                  <button type="button" id="lookupMedication">Find matches</button>
+                </div>
+                <p id="medicationMatchMsg" class="msg" role="status"></p>
+                <div id="medicationSuggestions" class="med-suggestions" hidden></div>
+                <label for="medDosage">Dosage</label>
+                <input id="medDosage" placeholder="e.g. 10 mg">
+                <label for="medFrequency">Frequency</label>
+                <input id="medFrequency" placeholder="e.g. once daily">
+              </section>
+              <button type="submit">Save to patient record</button>
+              <p id="addMsg" class="msg" role="status"></p>
+            </form>
+          </div>
+        </div>
+
+        <aside class="alerts" aria-labelledby="h-al">
+          <h3 id="h-al">Medication review</h3>
+          <p id="analysisMsg" class="msg" role="status">No assessment has been run.</p>
+          <h4 class="analysis-findings-title">DDInter-listed pair findings</h4>
+          <ul id="alertList"></ul>
+          <details id="assessmentLimitations" hidden>
+            <summary id="limitationsSummary"></summary>
+            <ul id="limitationsList" class="limitations-list"></ul>
+          </details>
+          <p class="fine">Focus: flag possible inappropriate polypharmacy, duplicate therapy, and interactions for clinician review. A database match is not a safety clearance.</p>
+          <section class="ai-review-section" aria-labelledby="geminiReviewTitle">
+            <h4 id="geminiReviewTitle">Gemini assistant review</h4>
+            <p id="geminiReviewDisclosure" class="ai-review-disclosure">Review with Gemini sends age, gender, conditions, medicine names, doses, frequency, and optional weight. Names, IDs, contacts, and notes are excluded; other clinical factors are marked unknown.</p>
+            <label for="aiReviewWeight">Weight (kg, optional)</label>
+            <input id="aiReviewWeight" type="number" min="1" max="500" step="0.1">
+            <button type="button" id="reviewButton">Review with Gemini</button>
+            <p id="geminiReviewMsg" class="msg" role="status">No Gemini review has been run.</p>
+            <div id="geminiReviewResult" class="ai-review-result" hidden>
+              <h5>1. General medication risks</h5>
+              <p id="geminiGeneralRiskAssessment"></p>
+              <ul id="geminiGeneralRisks"></ul>
+              <h5>2. Risks with recorded conditions</h5>
+              <p id="geminiConditionRiskAssessment"></p>
+              <ul id="geminiConditionRisks"></ul>
+              <h5>3. Polypharmacy assessment</h5>
+              <p id="geminiPolypharmacyStatus"></p>
+              <p id="geminiPolypharmacyAssessment"></p>
+              <p id="geminiPolypharmacyCheck"></p>
+              <p id="geminiReviewNotice" class="fine"></p>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <h3 class="tl-h">Recent activity</h3>
+      <ol id="timeline" class="timeline"></ol>
+    </section>
+  </div>
+
+  <section id="newPatientView" class="lookup patient-create" role="tabpanel" aria-labelledby="addPatientTab" hidden>
+    <h1>Add a patient</h1>
+    <p class="lede">Create a patient record. A unique Medical ID will be generated after saving.</p>
+    <form id="patientForm" class="patient-form">
+      <label for="newPatientName">Full name</label>
+      <input id="newPatientName" name="name" autocomplete="name" required>
+      <label for="newPatientAge">Age</label>
+      <input id="newPatientAge" name="age" type="number" min="0" max="120" step="1" required>
+      <label for="newPatientGender">Gender (optional)</label>
+      <select id="newPatientGender" name="gender">
+        <option value="">Not provided</option>
+        <option value="female">Female</option>
+        <option value="male">Male</option>
+        <option value="other">Other</option>
+      </select>
+      <label for="newPatientPhone">Phone number (optional)</label>
+      <input id="newPatientPhone" name="phone" type="tel" autocomplete="tel">
+      <label for="newPatientEmail">Email address (optional)</label>
+      <input id="newPatientEmail" name="email" type="email" autocomplete="email">
+      <p class="fine">Contact details are not verified. Email delivery of the Medical ID is not enabled yet.</p>
+      <div class="patient-form-actions">
+        <button type="submit">Create patient record</button>
+      </div>
+      <p id="patientFormMsg" class="msg" role="status"></p>
     </form>
-    <p class="demo">Demo build: use <button type="button" class="link" id="fill">NP-2041-7788-3</button> to see a sample record. All data on this page is fictional.</p>
-  </section>
-
-  <section id="record" class="record" hidden>
-    <div class="patient">
-      <div>
-        <h2 id="pName"></h2>
-        <p id="pMeta"></p>
-      </div>
-      <div class="badge" id="polyBadge"></div>
-    </div>
-
-    <div class="grid">
-      <div class="main">
-        <div class="tabs" role="tablist">
-          <button role="tab" aria-selected="true" data-tab="meds">Medications</button>
-          <button role="tab" aria-selected="false" data-tab="cond">Conditions</button>
-          <button role="tab" aria-selected="false" data-tab="rep">Reports</button>
-          <button role="tab" aria-selected="false" data-tab="add">Add entry</button>
-        </div>
-        <div id="tab-meds" class="panel"><label for="docFilter">Show medicines prescribed by</label><select id="docFilter"></select><div id="medTbl"></div></div>
-        <div id="tab-cond" class="panel" hidden></div>
-        <div id="tab-rep" class="panel" hidden></div>
-        <div id="tab-add" class="panel" hidden>
-          <form id="addForm">
-            <label for="kind">Entry type</label>
-            <select id="kind"><option value="note">Clinical note</option><option value="med">New medication</option><option value="cond">Condition</option></select>
-            <label for="text">Details</label>
-            <textarea id="text" rows="4" required placeholder="Drug, dose and frequency, or the clinical finding"></textarea>
-            <button type="submit">Save to patient record</button>
-            <p id="addMsg" class="msg" role="status"></p>
-          </form>
-        </div>
-      </div>
-
-      <aside class="alerts" aria-labelledby="h-al">
-        <h3 id="h-al">Interaction check</h3>
-        <ul id="alertList"></ul>
-        <p class="fine">Demo rules only. Production alerts should come from your licensed drug-interaction database.</p>
-      </aside>
-    </div>
-
-    <h3 class="tl-h">Recent activity</h3>
-    <ol id="timeline" class="timeline"></ol>
   </section>
 </main>
 <script src="patient.js"></script>

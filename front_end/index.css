@@ -80,6 +80,32 @@ a{color:inherit}
 .terms dt{font-weight:600;color:var(--teal)}.terms dd{margin:.2rem 0 0;font-size:.92rem;color:var(--mute)}
 
 /* sections */
+.patient-access{scroll-margin-top:calc(var(--nav-h) + 1rem)}
+.patient-portal-page{min-height:100vh;display:flex;flex-direction:column}
+.patient-portal-header{min-height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem clamp(1rem,4vw,2.5rem);background:#fff;border-bottom:1px solid var(--line)}
+.patient-portal-header nav{display:flex;gap:1rem;flex-wrap:wrap}
+.patient-portal-header nav a{font-weight:600;text-decoration:none}
+.patient-portal-header nav a:hover{color:var(--teal);text-decoration:underline}
+.patient-portal-page main.patient-access{flex:1;width:100%}
+.patient-access-card{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(1.2rem,4vw,2.4rem)}
+.patient-access-card .sec{margin-bottom:.8rem}
+.patient-access-help{margin:1rem 0;color:var(--mute);font-size:.92rem}
+.patient-access-form{display:grid;gap:.45rem}
+.patient-access-form[hidden],.patient-portal-record[hidden]{display:none}
+.patient-access-form label{font-weight:600;margin-top:.35rem}
+.patient-access-form input{width:100%;font:inherit;padding:.7rem .8rem;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink)}
+.patient-access-form input:focus{outline:3px solid rgba(13,107,110,.2);border-color:var(--teal)}
+.patient-access-form button,.patient-portal-record button{justify-self:start;margin-top:.65rem;font:inherit;font-weight:600;border:0;border-radius:var(--r);padding:.7rem 1rem;background:var(--teal);color:#fff;cursor:pointer}
+.patient-access-form button:hover,.patient-portal-record button:hover{background:var(--teal-d)}
+.patient-access-message{margin:.25rem 0 0;color:var(--mute)}
+.patient-access-message.err{color:var(--major)}
+.patient-portal-record{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--line)}
+.patient-portal-record h2{font-size:1.4rem}
+.patient-portal-record h3{margin:.9rem 0 .35rem}
+.patient-portal-record ul{margin:.25rem 0;padding-left:1.25rem}
+.patient-portal-record li{padding:.2rem 0}
+.patient-portal-record .btn-line{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.patient-portal-record .btn-line:hover{background:var(--teal);color:#fff}
 .band{background:#e6edef}
 .band h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:1rem}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}

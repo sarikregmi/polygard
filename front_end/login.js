@@ -1,5 +1,8 @@
 
 const $ = selector => document.querySelector(selector);
+const API = window.POLYGARD_API_URL ||
+    `http${location.protocol === "https:" ? "s" : ""}://` +
+    `${location.hostname || "127.0.0.1"}:5001/api`;
 
 function tab(type) {
     document.querySelectorAll("[data-t]").forEach(button => {
@@ -47,7 +50,7 @@ $("#inForm").onsubmit = async event => {
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:5001/api/doctors/login",
+            `${API}/doctors/login`,
             {
                 method: "POST",
                 headers: {
@@ -86,17 +89,63 @@ $("#inForm").onsubmit = async event => {
     }
 };
 
-// Registration is not connected in this version
-$("#upForm").onsubmit = event => {
+$("#upForm").onsubmit = async event => {
     event.preventDefault();
 
-    say(
-        $("#s1Msg"),
-        "Doctor registration is not connected yet."
-    );
+    const fullName = $("#suName").value.trim();
+    const email = $("#suMail").value.trim();
+    const registrationNumber = $("#suLic").value.trim();
+    const password = $("#suPw").value;
+
+    if (!fullName || !email || !registrationNumber || !password) {
+        say($("#s1Msg"), "Complete all fields before creating your account.");
+        return;
+    }
+
+    if (password !== $("#suPw2").value) {
+        say($("#s1Msg"), "The passwords do not match.");
+        return;
+    }
+
+    if (password.length < 8) {
+        say($("#s1Msg"), "Password must be at least 8 characters.");
+        return;
+    }
+
+    const button = $("#upForm").querySelector('[type="submit"]');
+    button.disabled = true;
+
+    try {
+        const response = await fetch(`${API}/doctors/register`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                full_name: fullName,
+                email,
+                registration_number: registrationNumber,
+                password
+            })
+        });
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Registration failed.");
+        }
+
+        $("#newId").textContent = data.doctor.registration_number;
+        $("#upForm").hidden = true;
+        $("#done").hidden = false;
+    } catch (error) {
+        say($("#s1Msg"), error.message || "Unable to connect to server.");
+    } finally {
+        button.disabled = false;
+    }
 };
 
-$("#toIn").onclick = () => tab("in");
+$("#toIn").onclick = () => {
+    $("#done").hidden = true;
+    tab("in");
+};
 
 if (window.location.hash === "#up") {
     tab("up");

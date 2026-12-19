@@ -12,7 +12,7 @@ from ai.extraction import ExtractionResult
 from ai.interaction_checker import InteractionCheckResult, check_interactions
 from ai.interaction_analysis import analyze_risks
 from ai.llm_client import extract_with_llm
-from ai.medication_normalizer import normalize_medications
+from ai.medication_normalizer import NormalizedMedication, normalize_medications
 from ai.patient_context import assess_patient_context
 from ai.report_generator import generate_report
 from ai.retrieval import retrieve_evidence
@@ -207,6 +207,84 @@ def analyze_patient(patient_data: dict[str, Any]) -> dict[str, Any]:
         patient_context_assessments=patient_context_assessments,
         dosage_reference_evidence=dosage_reference_evidence,
     )
+
+
+def check_local_interactions(medications: list[dict[str, Any]]) -> dict[str, Any]:
+    """Check saved medicine names against local DDInter data without network calls."""
+    local_medications = [
+        NormalizedMedication(
+            original_name=medication["name"],
+            active_ingredient=(
+                medication.get("active_ingredient") or medication["name"]
+            ),
+            dosage=medication.get("dosage"),
+            frequency=medication.get("frequency"),
+            route=medication.get("route"),
+            status="current",
+            normalization_status="local_name_only",
+        )
+        for medication in medications
+    ]
+
+    try:
+        result = check_interactions(local_medications)
+    except DDInterDatabaseError as exc:
+        return {
+            "status": "completed_with_limitations",
+            "interaction_check_status": "unavailable",
+            "interaction_pair_count": 0,
+            "interaction_findings_count": 0,
+            "ddinter_medication_mappings": [],
+            "potential_risks": [],
+            "processing_warnings": [f"Local DDInter check unavailable: {exc}"],
+            "missing_information": [],
+        }
+
+    mappings = [
+        DDInterMedicationMapping(
+            original_name=mapping.medication.original_name,
+            active_ingredient=mapping.medication.active_ingredient,
+            status=mapping.status,
+            ddinter_id=mapping.ddinter_id,
+            ddinter_name=mapping.ddinter_name,
+            candidate_ids=list(mapping.candidate_ids),
+            match_method=mapping.match_method,
+            reason=mapping.reason,
+        )
+        for mapping in result.mappings
+    ]
+    warnings = []
+    if result.status != "not_requested":
+        warnings.append(
+            "DDInter 2.0 is incomplete; an unlisted pair is not evidence "
+            "that no interaction exists."
+        )
+        if result.unmapped_medications:
+            warnings.append(
+                "This automatic check matches saved names against local "
+                "DDInter data only; unmatched or branded names may be missed."
+            )
+        warnings.extend(
+            f"DDInter could not match {mapping.medication.original_name}."
+            for mapping in result.unmapped_medications
+        )
+
+    return {
+        "status": "completed_with_limitations",
+        "interaction_check_status": result.status,
+        "interaction_pair_count": result.checked_pair_count,
+        "interaction_findings_count": len(result.findings),
+        "ddinter_medication_mappings": [
+            mapping.model_dump(mode="json")
+            for mapping in mappings
+        ],
+        "potential_risks": [
+            risk.model_dump(mode="json")
+            for risk in build_ddinter_risks(result)
+        ],
+        "processing_warnings": warnings,
+        "missing_information": [],
+    }
 
 
 def build_ddinter_risks(

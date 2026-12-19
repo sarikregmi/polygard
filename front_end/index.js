@@ -12,10 +12,13 @@ addEventListener("resize",()=>{if(innerWidth>860)setMenu(false)});
 
 /* footer year + signed-in state (unchanged behaviour) */
 $("#yr").textContent=new Date().getFullYear();
-const me=JSON.parse(sessionStorage.getItem("pg_doctor")||"null");
+const me=JSON.parse(sessionStorage.getItem("polygardDoctor")||"null");
 if(me){const l=$("#lnLogin"),r=$("#lnReg");
- l.textContent=me.name+" ("+me.id+")";l.href="patient.html";
- r.textContent="Log out";r.href="index.html";r.onclick=()=>sessionStorage.removeItem("pg_doctor")}
+ l.textContent=(me.full_name||"Doctor")+" ("+(me.registration_number||"")+")";l.href="patient.html";
+ r.textContent="Log out";r.href="index.html";r.onclick=()=>{
+  sessionStorage.removeItem("polyguardToken");
+  sessionStorage.removeItem("polygardDoctor");
+ }}
 
 /* nav: solid after hero start, slides away on scroll down, back on scroll up, progress bar */
 const bar=$("#progress");let last=scrollY,tick=false;

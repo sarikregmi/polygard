@@ -1,0 +1,4 @@
+Flask>=3,<4
+Flask-Cors>=5,<6
+Flask-SQLAlchemy>=3.1,<4
+-r ../ai_hop/requirements.txt

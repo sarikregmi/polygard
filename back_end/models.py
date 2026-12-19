@@ -16,6 +16,9 @@ class Patient(db.Model):
     name = db.Column(db.String(100), nullable=False)
     age = db.Column(db.Integer, nullable=False)
     gender = db.Column(db.String(20))
+    phone = db.Column(db.String(40))
+    email = db.Column(db.String(254))
+    portal_access_code_hash = db.Column(db.String(255))
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
     conditions = db.relationship(
@@ -24,6 +27,9 @@ class Patient(db.Model):
 
     medications = db.relationship(
         "Medication", backref="patient", cascade="all, delete-orphan"
+    )
+    clinical_notes = db.relationship(
+        "ClinicalNote", backref="patient", cascade="all, delete-orphan"
     )
 
 
@@ -51,6 +57,34 @@ class Medication(db.Model):
     patient_id = db.Column(
         db.Integer, db.ForeignKey("patient.id"), nullable=False
     )
+
+
+class PatientActivity(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    patient_id = db.Column(
+        db.Integer, db.ForeignKey("patient.id"), nullable=False, index=True
+    )
+    doctor_id = db.Column(
+        db.Integer, db.ForeignKey("doctor.id"), nullable=False
+    )
+    action = db.Column(db.String(40), nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+
+    doctor = db.relationship("Doctor")
+
+
+class ClinicalNote(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    content = db.Column(db.Text, nullable=False)
+    patient_id = db.Column(
+        db.Integer, db.ForeignKey("patient.id"), nullable=False, index=True
+    )
+    doctor_id = db.Column(
+        db.Integer, db.ForeignKey("doctor.id"), nullable=False
+    )
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+
+    doctor = db.relationship("Doctor")
 
 
 # ==============================

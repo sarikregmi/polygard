@@ -1,5 +1,7 @@
 import csv
 
+import pytest
+
 from ai.ddinter_database import (
     DDINTER_CATEGORIES,
     DDINTER_COLUMNS,
@@ -8,7 +10,7 @@ from ai.ddinter_database import (
 )
 from ai.interaction_checker import check_interactions
 from ai.medication_normalizer import NormalizedMedication
-from app import analyze_patient
+from app import analyze_patient, check_local_interactions
 
 
 def create_database(tmp_path):
@@ -106,6 +108,40 @@ def test_app_reports_ddinter_pair_with_source_provenance(monkeypatch, tmp_path):
     )
     assert risk["ddinter_records"][1]["source_row"] == 2
     assert any("unlisted pair" in warning for warning in result["processing_warnings"])
+
+
+def test_local_interaction_check_does_not_use_remote_normalization(
+    monkeypatch,
+    tmp_path,
+):
+    create_database(tmp_path)
+    database = load_ddinter_database(tmp_path)
+    monkeypatch.setattr(
+        "app.check_interactions",
+        lambda medications: check_interactions(medications, database),
+    )
+    monkeypatch.setattr(
+        "app.normalize_medications",
+        lambda _medications: pytest.fail("Local checks must not call RxNorm"),
+    )
+    monkeypatch.setattr(
+        "app.retrieve_evidence",
+        lambda _medications: pytest.fail("Local checks must not call label APIs"),
+    )
+
+    report = check_local_interactions([
+        {"name": "Ingredient A", "dosage": "5 mg"},
+        {"name": "Ingredient B", "dosage": "10 mg"},
+    ])
+
+    assert report["interaction_check_status"] == "completed"
+    assert report["interaction_pair_count"] == 1
+    assert report["interaction_findings_count"] == 1
+    assert any(
+        risk["risk_type"] == "ddinter_listed_pair"
+        and risk["ddinter_levels"] == ["Major", "Unknown"]
+        for risk in report["potential_risks"]
+    )
 
 
 def test_missing_dataset_is_reported_as_unavailable(monkeypatch):
