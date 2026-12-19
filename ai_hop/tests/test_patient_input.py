@@ -48,6 +48,8 @@ def test_valid_patient_input_is_reported(monkeypatch):
     assert result["requires_doctor_review"] is True
     assert result["medication_summary"] == []
     assert result["disclaimer"]
+    assert result["clinical_validation_status"] == "incomplete"
+    assert result["patient_context_assessments"]
 
 
 def test_invalid_age_returns_structured_error():

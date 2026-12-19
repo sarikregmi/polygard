@@ -13,7 +13,19 @@ class PatientInput(BaseModel):
     transcript: Optional[str] = None
     medications: list[MedicationInput] = Field(default_factory=list)
     age: Optional[int] = Field(default=None, ge=0, le=120)
+    weight_kg: Optional[float] = Field(default=None, gt=0, le=500)
     sex: Optional[str] = None
+    pregnancy_status: Literal[
+        "unknown",
+        "not_pregnant",
+        "possibly_pregnant",
+        "pregnant",
+    ] = "unknown"
+    breastfeeding_status: Literal[
+        "unknown",
+        "not_breastfeeding",
+        "breastfeeding",
+    ] = "unknown"
     conditions: list[str] = Field(default_factory=list)
     allergies: list[str] = Field(default_factory=list)
     allergy_history_status: Literal["unknown", "none_known", "reported"] = "unknown"

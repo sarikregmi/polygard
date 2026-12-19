@@ -4,13 +4,21 @@ from typing import Any
 from pydantic import ValidationError
 
 import config  # noqa: F401 - loads the local .env file
+from ai.ddinter_database import (
+    DDINTER_DOWNLOAD_BASE_URL,
+    DDInterDatabaseError,
+)
 from ai.extraction import ExtractionResult
+from ai.interaction_checker import InteractionCheckResult, check_interactions
 from ai.interaction_analysis import analyze_risks
 from ai.llm_client import extract_with_llm
 from ai.medication_normalizer import normalize_medications
+from ai.patient_context import assess_patient_context
 from ai.report_generator import generate_report
 from ai.retrieval import retrieve_evidence
+from schemas.interaction import DDInterMedicationMapping
 from schemas.patient import PatientInput
+from schemas.report import PotentialRisk
 
 
 def analyze_patient(patient_data: dict[str, Any]) -> dict[str, Any]:
@@ -123,8 +131,50 @@ def analyze_patient(patient_data: dict[str, Any]) -> dict[str, Any]:
         patient_data=patient.model_dump(mode="json"),
         evidence_items=evidence["evidence"],
     )
+    interaction_pair_count = 0
+    interaction_findings_count = 0
+    ddinter_medication_mappings = []
+    interaction_check_status = "unavailable"
+    try:
+        interaction_result = check_interactions(normalized)
+    except DDInterDatabaseError as exc:
+        processing_warnings.append(f"DDInter interaction check unavailable: {exc}")
+    else:
+        interaction_check_status = interaction_result.status
+        interaction_pair_count = interaction_result.checked_pair_count
+        interaction_findings_count = len(interaction_result.findings)
+        ddinter_medication_mappings = [
+            DDInterMedicationMapping(
+                original_name=mapping.medication.original_name,
+                active_ingredient=mapping.medication.active_ingredient,
+                status=mapping.status,
+                ddinter_id=mapping.ddinter_id,
+                ddinter_name=mapping.ddinter_name,
+                candidate_ids=list(mapping.candidate_ids),
+                match_method=mapping.match_method,
+                reason=mapping.reason,
+            )
+            for mapping in interaction_result.mappings
+        ]
+        risks.extend(build_ddinter_risks(interaction_result, risks))
+        if interaction_result.status != "not_requested":
+            processing_warnings.append(
+                "DDInter 2.0 is incomplete; an unlisted pair must not be "
+                "interpreted as evidence that no interaction exists."
+            )
+        for mapping in interaction_result.unmapped_medications:
+            processing_warnings.append(
+                f"DDInter matching was {mapping.status} for "
+                f"{mapping.medication.original_name}: {mapping.reason}."
+            )
 
     missing_information = collect_missing_information(patient, normalized)
+    patient_context_assessments = assess_patient_context(patient, normalized)
+    missing_information.extend(
+        item
+        for assessment in patient_context_assessments
+        for item in assessment.missing_information
+    )
     normalization_status = get_normalization_status(normalized)
 
     return generate_report(
@@ -144,7 +194,106 @@ def analyze_patient(patient_data: dict[str, Any]) -> dict[str, Any]:
             medication.status == "current"
             for medication in normalized
         ),
+        interaction_check_status=interaction_check_status,
+        interaction_pair_count=interaction_pair_count,
+        interaction_findings_count=interaction_findings_count,
+        ddinter_medication_mappings=ddinter_medication_mappings,
+        patient_context_assessments=patient_context_assessments,
     )
+
+
+def build_ddinter_risks(
+    result: InteractionCheckResult,
+    existing_risks: list[PotentialRisk] | None = None,
+) -> list[PotentialRisk]:
+    risks = []
+    existing_duplicate_groups = {
+        frozenset(risk.medications)
+        for risk in existing_risks or []
+        if risk.risk_type == "duplicate_active_ingredient"
+    }
+    for duplicate in result.duplicate_ingredients:
+        medication_names = sorted(
+            {medication.original_name for medication in duplicate.medications}
+        )
+        if frozenset(medication_names) in existing_duplicate_groups:
+            continue
+        risks.append(
+            PotentialRisk(
+                risk_type="duplicate_active_ingredient",
+                medications=medication_names,
+                possible_effect=(
+                    "These current medication entries map to the same DDInter "
+                    f"ingredient ID ({duplicate.ddinter_id}, "
+                    f"{duplicate.ddinter_name}). Confirm whether they are "
+                    "duplicate products or an intended combination."
+                ),
+                severity="unknown",
+                ddinter_ingredient_id=duplicate.ddinter_id,
+                recommended_review=(
+                    "Verify both product ingredients and the intended total dose "
+                    "with a qualified healthcare professional."
+                ),
+                missing_information=[
+                    "Product and dosage-form confirmation",
+                    "Intended total dose and schedule",
+                ],
+            )
+        )
+
+    for finding in result.findings:
+        levels = list(finding.levels)
+        level_text = ", ".join(levels)
+        possible_effect = (
+            "DDInter 2.0 lists this medication pair at level(s): "
+            f"{level_text}. The downloaded table does not provide a clinical "
+            "mechanism or management recommendation, and this listing does not "
+            "confirm applicability to the patient."
+        )
+        if finding.has_conflicting_levels:
+            possible_effect += (
+                " Source rows report different levels; preserve and review each "
+                "source record rather than selecting one."
+            )
+        records = [
+            {
+                "source_url": (
+                    f"{DDINTER_DOWNLOAD_BASE_URL}{record.source_file}"
+                ),
+                "source_file": record.source_file,
+                "source_row": record.source_row,
+                "ddinter_id_a": record.ddinter_id_a,
+                "drug_a": record.drug_a,
+                "ddinter_id_b": record.ddinter_id_b,
+                "drug_b": record.drug_b,
+                "level": record.level,
+            }
+            for record in finding.records
+        ]
+        risks.append(
+            PotentialRisk(
+                risk_type="ddinter_listed_pair",
+                medications=[
+                    finding.medication_a.original_name,
+                    finding.medication_b.original_name,
+                ],
+                possible_effect=possible_effect,
+                severity="unknown",
+                ddinter_records=records,
+                ddinter_levels=levels,
+                ddinter_level_conflict=finding.has_conflicting_levels,
+                recommended_review=(
+                    "Review the cited DDInter source records and assess the "
+                    "specific products, doses, and patient context with a "
+                    "qualified healthcare professional."
+                ),
+                missing_information=[
+                    "Clinical context and exact product details",
+                    "Interaction mechanism and management information",
+                ],
+            )
+        )
+    return risks
 
 
 def merge_unique(existing: list[str], additions: list[str]) -> list[str]:

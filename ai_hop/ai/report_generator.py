@@ -4,6 +4,8 @@ from schemas.report import (
     PotentialRisk,
     RiskReport,
 )
+from schemas.interaction import DDInterMedicationMapping
+from schemas.patient_context import PatientContextAssessment
 
 
 def generate_report(
@@ -20,6 +22,11 @@ def generate_report(
     extraction_findings: list[ExtractionFinding] | None = None,
     allergy_history_status: str = "unknown",
     has_current_medications: bool = False,
+    interaction_check_status: str = "unavailable",
+    interaction_pair_count: int = 0,
+    interaction_findings_count: int = 0,
+    ddinter_medication_mappings: list[DDInterMedicationMapping] | None = None,
+    patient_context_assessments: list[PatientContextAssessment] | None = None,
 ) -> dict:
     medication_summary = [
         MedicationSummary(
@@ -46,7 +53,11 @@ def generate_report(
         extraction_status=extraction_status,
         normalization_status=normalization_status,
         evidence_retrieval_status=evidence_retrieval_status,
-        interaction_check_status="unavailable",
+        interaction_check_status=interaction_check_status,
+        interaction_pair_count=interaction_pair_count,
+        interaction_findings_count=interaction_findings_count,
+        ddinter_medication_mappings=ddinter_medication_mappings or [],
+        patient_context_assessments=patient_context_assessments or [],
         risk_assessment_status=(
             "potential_risks_identified"
             if risks

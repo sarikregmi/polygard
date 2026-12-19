@@ -1,0 +1,255 @@
+{
+  "dataset_version": "0.1.0",
+  "dataset_status": "pending_clinician_review",
+  "fictional_scenarios_only": true,
+  "clinical_validation_status": "incomplete",
+  "sources": {
+    "interaction_dataset": {
+      "name": "DDInter 2.0",
+      "snapshot_date": "2026-12-19",
+      "download_base_url": "https://ddinter2.scbdd.com/static/media/download/",
+      "files": [
+        "ddinter_downloads_code_A.csv",
+        "ddinter_downloads_code_B.csv",
+        "ddinter_downloads_code_D.csv",
+        "ddinter_downloads_code_H.csv",
+        "ddinter_downloads_code_L.csv",
+        "ddinter_downloads_code_P.csv",
+        "ddinter_downloads_code_R.csv",
+        "ddinter_downloads_code_V.csv"
+      ],
+      "sha256": {
+        "ddinter_downloads_code_A.csv": "a22ca451d2b755ca2331886f7e00540c86f555f9f55704a59a19c691251f52e0",
+        "ddinter_downloads_code_B.csv": "76de5115a55587f0e822e1096b684fd3ddde058fbefcbb19896df58820ace130",
+        "ddinter_downloads_code_D.csv": "c0627ec39965dbe27829e4934cd20d71eb079f4e373287678737bba9423a306a",
+        "ddinter_downloads_code_H.csv": "f0f925f0ba1ee68c4668d3e7a6732719b34623b22a0f5d017f9090e59f63c88e",
+        "ddinter_downloads_code_L.csv": "f54f4486cc00344f8c86508c31c2ca3fad6d1d37ec3af5bcf609b4bbda5507ef",
+        "ddinter_downloads_code_P.csv": "83f8c0edb20d09ef29b8500b48f9623e208379525688ade9e70a7df2d8749d55",
+        "ddinter_downloads_code_R.csv": "1c39c3d4a6e41659b7a988538d7f363867592abc6f41a815de8746f6e2150574",
+        "ddinter_downloads_code_V.csv": "353973fb300453946aea95733e8fb52338e4b59426d2ce6ca318363d4f84f10a"
+      },
+      "license": "CC BY-NC-SA 4.0; source files are separately ignored and not redistributed"
+    },
+    "drug_label_evidence": {
+      "sources": ["DailyMed", "openFDA"],
+      "capture_version": null,
+      "capture_date": null,
+      "note": "Record exact source identifiers and retrieval dates for every reviewed run."
+    },
+    "application_revision": null,
+    "review_standard": "Each case requires independent pharmacist or physician review before labels may be scored"
+  },
+  "cases": [
+    {
+      "case_id": "fictional-warfarin-aspirin",
+      "description": "Older adult with atrial fibrillation; current warfarin and aspirin.",
+      "patient_data": {
+        "age": 72,
+        "conditions": ["atrial fibrillation"],
+        "medications": [
+          {"name": "warfarin", "active_ingredient": "warfarin", "status": "current"},
+          {"name": "aspirin", "active_ingredient": "aspirin", "status": "current"}
+        ]
+      },
+      "current_ingredients": ["warfarin", "aspirin"],
+      "review_status": "pending",
+      "expert_review": null,
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": null
+    },
+    {
+      "case_id": "fictional-ibuprofen-naproxen",
+      "description": "Adult with hypertension; current ibuprofen and naproxen.",
+      "patient_data": {
+        "age": 55,
+        "conditions": ["hypertension"],
+        "medications": [
+          {"name": "ibuprofen", "active_ingredient": "ibuprofen", "status": "current"},
+          {"name": "naproxen", "active_ingredient": "naproxen", "status": "current"}
+        ]
+      },
+      "current_ingredients": ["ibuprofen", "naproxen"],
+      "review_status": "pending",
+      "expert_review": null,
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": null
+    },
+    {
+      "case_id": "fictional-paracetamol-acetaminophen",
+      "description": "Adult with two medicine names that may represent the same active ingredient.",
+      "patient_data": {
+        "age": 48,
+        "medications": [
+          {"name": "paracetamol", "active_ingredient": "paracetamol", "status": "current"},
+          {"name": "acetaminophen", "active_ingredient": "acetaminophen", "status": "current"}
+        ]
+      },
+      "current_ingredients": ["paracetamol", "acetaminophen"],
+      "review_status": "pending",
+      "expert_review": null,
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": null
+    },
+    {
+      "case_id": "fictional-metformin-insulin",
+      "description": "Adult with diabetes; current metformin and unspecified insulin product.",
+      "patient_data": {
+        "age": 48,
+        "conditions": ["diabetes"],
+        "medications": [
+          {"name": "metformin", "active_ingredient": "metformin", "status": "current"},
+          {"name": "insulin", "active_ingredient": "insulin", "status": "current"}
+        ]
+      },
+      "current_ingredients": ["metformin", "insulin"],
+      "review_status": "pending",
+      "expert_review": null,
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": null
+    },
+    {
+      "case_id": "fictional-lisinopril-spironolactone",
+      "description": "Adult with hypertension; current lisinopril and spironolactone.",
+      "patient_data": {
+        "age": 65,
+        "conditions": ["hypertension"],
+        "medications": [
+          {"name": "lisinopril", "active_ingredient": "lisinopril", "status": "current"},
+          {"name": "spironolactone", "active_ingredient": "spironolactone", "status": "current"}
+        ]
+      },
+      "current_ingredients": ["lisinopril", "spironolactone"],
+      "review_status": "pending",
+      "expert_review": null,
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": null
+    },
+    {
+      "case_id": "fictional-warfarin-ibuprofen",
+      "description": "Adult taking current warfarin and ibuprofen.",
+      "patient_data": {
+        "age": 66,
+        "medications": [
+          {"name": "warfarin", "active_ingredient": "warfarin", "status": "current"},
+          {"name": "ibuprofen", "active_ingredient": "ibuprofen", "status": "current"}
+        ]
+      },
+      "current_ingredients": ["warfarin", "ibuprofen"],
+      "review_status": "pending",
+      "expert_review": null,
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": null
+    },
+    {
+      "case_id": "fictional-amlodipine-atorvastatin",
+      "description": "Adult taking current amlodipine and atorvastatin.",
+      "patient_data": {
+        "age": 58,
+        "medications": [
+          {"name": "amlodipine", "active_ingredient": "amlodipine", "status": "current"},
+          {"name": "atorvastatin", "active_ingredient": "atorvastatin", "status": "current"}
+        ]
+      },
+      "current_ingredients": ["amlodipine", "atorvastatin"],
+      "review_status": "pending",
+      "expert_review": null,
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": null
+    },
+    {
+      "case_id": "fictional-metformin-amlodipine",
+      "description": "Adult taking current metformin and amlodipine.",
+      "patient_data": {
+        "age": 52,
+        "medications": [
+          {"name": "metformin", "active_ingredient": "metformin", "status": "current"},
+          {"name": "amlodipine", "active_ingredient": "amlodipine", "status": "current"}
+        ]
+      },
+      "current_ingredients": ["metformin", "amlodipine"],
+      "review_status": "pending",
+      "expert_review": null,
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": null
+    },
+    {
+      "case_id": "fictional-unmatched-local-medicine",
+      "description": "Adult taking metformin and an unidentified fictional local-brand medicine.",
+      "patient_data": {
+        "age": 30,
+        "medications": [
+          {"name": "metformin", "active_ingredient": "metformin", "status": "current"},
+          {"name": "fictional local medicine", "status": "current"}
+        ]
+      },
+      "current_ingredients": ["metformin"],
+      "review_status": "pending",
+      "expert_review": null,
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": null
+    },
+    {
+      "case_id": "fictional-previous-warfarin-current-aspirin",
+      "description": "Warfarin is previous; aspirin is current and is the only interaction-eligible medicine.",
+      "patient_data": {
+        "age": 72,
+        "medications": [
+          {"name": "warfarin", "active_ingredient": "warfarin", "status": "previous"},
+          {"name": "aspirin", "active_ingredient": "aspirin", "status": "current"}
+        ]
+      },
+      "current_ingredients": ["aspirin"],
+      "review_status": "pending",
+      "expert_review": null,
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": null
+    },
+    {
+      "case_id": "fictional-ambiguous-local-brand",
+      "description": "Adult taking metformin and an unidentified fictional local-brand product.",
+      "patient_data": {
+        "age": 34,
+        "medications": [
+          {"name": "metformin", "active_ingredient": "metformin", "status": "current"},
+          {"name": "fictional brand Z", "status": "current"}
+        ]
+      },
+      "current_ingredients": ["metformin"],
+      "validation_focus": ["ambiguous_or_unmatched_medication_handling"],
+      "review_status": "pending",
+      "expert_review": null,
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": null
+    },
+    {
+      "case_id": "fictional-pregnancy-organ-function-context",
+      "description": "Fictional adult with reported possible pregnancy, kidney history, and supplied laboratory values.",
+      "patient_data": {
+        "age": 31,
+        "weight_kg": 61,
+        "pregnancy_status": "possibly_pregnant",
+        "breastfeeding_status": "unknown",
+        "conditions": ["chronic kidney disease"],
+        "lab_results": {
+          "eGFR": "value supplied for review",
+          "creatinine": "value supplied for review",
+          "ALT": "value supplied for review",
+          "AST": "value supplied for review",
+          "bilirubin": "value supplied for review"
+        },
+        "medications": [
+          {"name": "fictional medicine", "status": "current"}
+        ]
+      },
+      "current_ingredients": [],
+      "validation_focus": [
+        "pregnancy_and_breastfeeding_context",
+        "kidney_and_liver_context_not_interpreted"
+      ],
+      "review_status": "pending",
+      "expert_review": null,
+      "expert_expected_interaction_pairs": null,
+      "system_reported_interaction_pairs": null
+    }
+  ]
+}

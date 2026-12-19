@@ -3,7 +3,13 @@ from typing import Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field
 
 from .evidence import EvidenceItem
+from .interaction import (
+    DDInterLevel,
+    DDInterMedicationMapping,
+    DDInterRecordEvidence,
+)
 from .medication import MedicationStatus
+from .patient_context import PatientContextAssessment
 
 
 class ExtractionFinding(BaseModel):
@@ -70,11 +76,16 @@ class PotentialRisk(BaseModel):
         "possible_allergy_name_match",
         "medication_status_review",
         "drug_label_warning",
+        "ddinter_listed_pair",
     ]
     medications: list[str] = Field(default_factory=list)
     possible_effect: str
     severity: Literal["unknown"] = "unknown"
     evidence: list[EvidenceItem] = Field(default_factory=list)
+    ddinter_records: list[DDInterRecordEvidence] = Field(default_factory=list)
+    ddinter_levels: list[DDInterLevel] = Field(default_factory=list)
+    ddinter_level_conflict: bool = False
+    ddinter_ingredient_id: str | None = None
     patient_specific_factors: list[str] = Field(default_factory=list)
     confidence: Literal["limited"] = "limited"
     recommended_review: str
@@ -94,10 +105,24 @@ class RiskReport(BaseModel):
     evidence_retrieval_status: Literal[
         "not_requested", "completed", "partial", "unavailable"
     ] = "not_requested"
-    interaction_check_status: Literal["unavailable"] = "unavailable"
+    interaction_check_status: Literal[
+        "not_requested", "completed", "incomplete", "unavailable"
+    ] = "unavailable"
+    interaction_pair_count: int = Field(default=0, ge=0)
+    interaction_findings_count: int = Field(default=0, ge=0)
+    ddinter_medication_mappings: list[DDInterMedicationMapping] = Field(
+        default_factory=list
+    )
     risk_assessment_status: Literal[
         "potential_risks_identified", "insufficient_evidence", "not_assessed"
     ] = "insufficient_evidence"
+    patient_context_assessments: list[PatientContextAssessment] = Field(
+        default_factory=list
+    )
+    clinical_validation_status: Literal["incomplete"] = "incomplete"
+    clinical_validation_note: str = (
+        "No independent pharmacist or physician validation has been completed."
+    )
     medication_summary: list[MedicationSummary] = Field(default_factory=list)
     potential_risks: list[PotentialRisk] = Field(default_factory=list)
     extraction_findings: list[ExtractionFinding] = Field(default_factory=list)
