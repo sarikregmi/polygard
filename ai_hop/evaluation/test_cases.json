@@ -1,0 +1,33 @@
+[
+  {
+    "name": "fictional_text_and_structured_input",
+    "patient_data": {
+      "transcript": "Fictional patient takes warfarin every morning and was told to stop the aspirin.",
+      "age": 72,
+      "allergies": ["penicillin"],
+      "conditions": ["atrial fibrillation"],
+      "medications": [
+        {
+          "name": "warfarin",
+          "dosage": "5 mg",
+          "frequency": "once daily",
+          "status": "current"
+        },
+        {
+          "name": "aspirin",
+          "status": "recommended_change"
+        }
+      ],
+      "lab_results": {
+        "INR": "2.5",
+        "creatinine": "1.1 mg/dL"
+      }
+    }
+  },
+  {
+    "name": "fictional_text_only_input",
+    "patient_data": {
+      "transcript": "The fictional patient takes metformin twice a day and has a penicillin allergy."
+    }
+  }
+]
