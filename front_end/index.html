@@ -10,31 +10,39 @@
 <link rel="stylesheet" href="index.css">
 </head>
 <body>
-<header class="nav">
-  <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span>Polygard</a>
-  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">Menu</button>
-  <nav id="menu" class="menu" aria-label="Main">
-    <a href="#problem">The problem</a>
-    <a href="#features">Features</a>
-    <a href="#how">How it works</a>
-    <a href="#trust">Security</a>
-    <a class="btn-nav" href="patient.html">Patient details</a>
-    <a href="login.html" id="lnLogin">Doctor login</a>
-    <a class="btn-fill" href="login.html#up" id="lnReg">Register</a>
-  </nav>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span>Polygard</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav id="menu" class="menu" aria-label="Main">
+      <a href="#polypharmacy" data-spy>Polypharmacy</a>
+      <a href="#features" data-spy>Features</a>
+      <a href="#how" data-spy>How it works</a>
+      <a href="#trust" data-spy>Security</a>
+      <a class="btn-nav" href="patient.html">Patient details</a>
+      <a href="login.html" id="lnLogin">Doctor login</a>
+      <a class="btn-fill" href="login.html#up" id="lnReg">Register</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 </header>
 
-<main>
+<main id="top">
 <section class="hero">
+  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
   <div class="hero-text">
+    <p class="eyebrow">Shared medication records for hospitals</p>
     <h1>Every medicine a patient takes, in one place, across every hospital.</h1>
     <p>When a patient sees several doctors, no one sees the full picture. Polygard links hospitals through the national medical ID, so the doctor in front of the patient can see what others prescribed, and catch risky combinations early.</p>
     <div class="cta">
       <a class="btn-fill big" href="login.html">Doctor login</a>
-      <a class="btn-line big" href="patient.html">Open patient details</a>
+      <a class="btn-line big" href="#polypharmacy">What is polypharmacy?</a>
     </div>
   </div>
-  <figure class="sample" aria-label="Sample patient record">
+  <figure class="sample" id="sample" aria-label="Sample patient record">
     <div class="s-head"><b>Ramesh Adhikari</b><span class="flag">7 active medicines</span></div>
     <div class="s-alert major"><b>Warfarin + Aspirin</b>Higher bleeding risk. Review need for both.</div>
     <div class="s-alert"><b>Simvastatin + Amlodipine</b>Statin dose is usually capped at 20 mg.</div>
@@ -45,41 +53,87 @@
     </ul>
     <figcaption>Sample screen with fictional data</figcaption>
   </figure>
+  <a class="scroll-hint" href="#polypharmacy" aria-label="Scroll to learn about polypharmacy"><span></span></a>
+</section>
+
+<section id="polypharmacy" class="explain">
+  <div class="wrap">
+    <div class="explain-head reveal">
+      <h2 class="sec">What is polypharmacy?</h2>
+      <p class="lead">Polypharmacy means a person takes many medicines at the same time. It is often defined as five or more, though definitions vary. It is not always wrong: some people genuinely need every one of those medicines. The risk is when nobody has checked that they still all belong together.</p>
+    </div>
+
+    <div class="story">
+      <div class="story-stick">
+        <div class="story-num" id="storyNum" aria-hidden="true">01</div>
+        <div class="story-title" id="storyTitle" aria-hidden="true">Why it happens</div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="story-steps">
+        <article class="s-step" data-n="01" data-t="Why it happens">
+          <h3>Why it happens</h3>
+          <p>Older patients and people with long-term conditions often have several illnesses at once. Each one gets its own treatment, and each treatment may come from a different specialist or hospital.</p>
+        </article>
+        <article class="s-step" data-n="02" data-t="Why it matters">
+          <h3>Why it matters</h3>
+          <p>More medicines means more chances for interactions, duplicated treatments and side effects. These can show up as falls, confusion, bleeding or avoidable hospital stays, and they are easy to mistake for ageing or a new illness.</p>
+        </article>
+        <article class="s-step" data-n="03" data-t="Why it gets missed">
+          <h3>Why it gets missed</h3>
+          <p>Each prescriber usually sees only their own part of the record. Old prescriptions linger, and a patient may not remember every tablet name when asked in a short appointment.</p>
+        </article>
+        <article class="s-step" data-n="04" data-t="What helps">
+          <h3>What helps</h3>
+          <p>A complete, current medicine list, seen by every doctor involved, and regular medication reviews that ask whether each medicine is still needed, still safe and still the right dose. This is where Polygard fits in.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="terms reveal">
+      <h3>Terms you will see</h3>
+      <dl>
+        <div><dt>Interaction</dt><dd>When one medicine changes how another works or adds to its side effects.</dd></div>
+        <div><dt>Duplication</dt><dd>Two medicines doing the same job, sometimes under different brand names.</dd></div>
+        <div><dt>Medication review</dt><dd>A structured check of everything a patient takes, to stop, change or keep each medicine.</dd></div>
+        <div><dt>Deprescribing</dt><dd>Planned, supervised stopping of a medicine that is no longer helping.</dd></div>
+      </dl>
+    </div>
+  </div>
 </section>
 
 <section id="problem" class="band">
-  <div class="wrap narrow">
+  <div class="wrap narrow reveal">
     <h2>Polypharmacy is easy to miss when records are scattered</h2>
-    <p>Taking five or more medicines is common in older patients and people with long-term conditions. Each prescriber sees only their own part. Interactions, duplicates and old prescriptions stay hidden until something goes wrong.</p>
+    <p>Interactions, duplicates and old prescriptions stay hidden until something goes wrong. Polygard puts them in front of the doctor while there is still time to act.</p>
   </div>
 </section>
 
 <section id="features" class="wrap">
-  <h2 class="sec">What doctors get</h2>
+  <h2 class="sec reveal">What doctors get</h2>
   <div class="feat">
-    <div><h3>One record by medical ID</h3><p>Enter the patient's national medical ID to see their medicines, conditions and reports from every connected hospital.</p></div>
-    <div><h3>Interaction alerts</h3><p>Risky combinations are flagged next to the medicine list, with a plain explanation of why.</p></div>
-    <div><h3>Every entry has a name on it</h3><p>Each medicine, diagnosis and report shows the doctor's ID and hospital, so colleagues know who to call.</p></div>
-    <div><h3>Add to the shared record</h3><p>Doctors add medicines, conditions and notes, and the next doctor sees them straight away.</p></div>
+    <div class="reveal from-left"><span class="ico" aria-hidden="true">01</span><h3>One record by medical ID</h3><p>Enter the patient's national medical ID to see their medicines, conditions and reports from every connected hospital.</p></div>
+    <div class="reveal from-right"><span class="ico" aria-hidden="true">02</span><h3>Interaction alerts</h3><p>Risky combinations are flagged next to the medicine list, with a plain explanation of why.</p></div>
+    <div class="reveal from-left"><span class="ico" aria-hidden="true">03</span><h3>Every entry has a name on it</h3><p>Each medicine, diagnosis and report shows the doctor's ID and hospital, so colleagues know who to call.</p></div>
+    <div class="reveal from-right"><span class="ico" aria-hidden="true">04</span><h3>Add to the shared record</h3><p>Doctors add medicines, conditions and notes, and the next doctor sees them straight away.</p></div>
   </div>
 </section>
 
 <section id="how" class="band">
   <div class="wrap">
-    <h2 class="sec">How it works</h2>
-    <ol class="steps">
-      <li><b>Register with your license</b>Create a doctor account with your email and medical council license number.</li>
-      <li><b>Get verified</b>Your license is checked before you can open any patient record.</li>
-      <li><b>Open a record</b>Enter the patient's medical ID and review the full history and alerts.</li>
-      <li><b>Add what you prescribe</b>Your entry is saved under your doctor ID for every other doctor to see.</li>
+    <h2 class="sec reveal">How it works</h2>
+    <ol class="steps" id="steps">
+      <li class="reveal"><b>Register with your license</b>Create a doctor account with your email and medical council license number.</li>
+      <li class="reveal"><b>Get verified</b>Your license is checked before you can open any patient record.</li>
+      <li class="reveal"><b>Open a record</b>Enter the patient's medical ID and review the full history and alerts.</li>
+      <li class="reveal"><b>Add what you prescribe</b>Your entry is saved under your doctor ID for every other doctor to see.</li>
     </ol>
   </div>
 </section>
 
 <section id="trust" class="dark">
   <div class="wrap two">
-    <div><h2>Built for patient privacy</h2><p>Medical records are among the most sensitive data there is. Access has to be earned and traceable.</p></div>
-    <ul>
+    <div class="reveal from-left"><h2>Built for patient privacy</h2><p>Medical records are among the most sensitive data there is. Access has to be earned and traceable.</p></div>
+    <ul class="reveal from-right">
       <li>Only license-verified doctors can sign in</li>
       <li>Every view and edit is logged with the doctor's ID</li>
       <li>Records open only with the patient's medical ID</li>
@@ -88,16 +142,29 @@
   </div>
 </section>
 
-<section class="wrap final">
+<section class="wrap final reveal">
   <h2>Ready to see the full picture?</h2>
   <div class="cta c"><a class="btn-fill big" href="login.html#up">Register as a doctor</a><a class="btn-line big" href="login.html">Doctor login</a></div>
 </section>
 </main>
 
 <footer class="foot">
-  <span class="logo"><span class="mark" aria-hidden="true"></span>Polygard</span>
-  <span>Shared medication records for hospitals</span>
-  <span>&copy; <span id="yr">2026</span> Polygard</span>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <span class="logo"><span class="mark" aria-hidden="true"></span>Polygard</span>
+      <p>Shared medication records for hospitals.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#polypharmacy">Polypharmacy</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#trust">Security</a>
+      <a href="login.html">Doctor login</a>
+      <a href="patient.html">Patient details</a>
+    </nav>
+    <p class="foot-note">Polygard supports, and does not replace, a doctor's clinical judgement. Interaction alerts are prompts to review, not instructions to stop or change any medicine. Patients should never stop a medicine without speaking to their doctor. Sample screens use fictional data.</p>
+    <div class="foot-bar"><span>&copy; <span id="yr">2026</span> Polygard</span><a href="#top" class="totop">Back to top ↑</a></div>
+  </div>
 </footer>
 <script src="index.js"></script>
 </body>
